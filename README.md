@@ -1,5 +1,13 @@
 # HandyNotes: Learnable Recipes
 
+[![CI](https://github.com/Langmans/HandyNotes_LearnableRecipes/actions/workflows/ci.yml/badge.svg)](https://github.com/Langmans/HandyNotes_LearnableRecipes/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Langmans/HandyNotes_LearnableRecipes?include_prereleases)](https://github.com/Langmans/HandyNotes_LearnableRecipes/releases)
+![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)
+![WoW: Forever](https://img.shields.io/badge/WoW-Forever%20%2816001%29-c79c6e)
+![Classic Era](https://img.shields.io/badge/WoW-Classic%20Era%20%2811509%29-c79c6e)
+![HandyNotes](https://img.shields.io/badge/needs-HandyNotes-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](https://github.com/Langmans/HandyNotes_LearnableRecipes/blob/main/LICENSE)
+
 A [HandyNotes](https://www.curseforge.com/wow/addons/handynotes) plugin for Classic Era and
 WoW: Forever. It puts a pin on the world map and the minimap at every vendor that sells a recipe
 your character **can learn now** and **does not know yet**, so the map shows where to go next,
