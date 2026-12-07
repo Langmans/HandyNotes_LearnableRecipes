@@ -54,6 +54,12 @@ No single source is complete, so four answer, and the first that says "known" wi
 4. The recipe item's own tooltip: "Already known". Read once per item and session, only for
    recipes the map is about to show.
 
+## See also
+
+[Reagent Recipe Vendor Tooltips](https://github.com/Langmans/ReagentRecipeVendorTooltips) works
+the other way round: from a reagent in your bags. Its tooltip names the recipes that use it and
+the nearest vendor of each, from the same ProfessionDB and ItemDB data.
+
 ## Technical
 
 - `Recipes.lua` reads every vendor-sold recipe with a recipe item from LibProfessionDB once at
