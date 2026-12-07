@@ -117,6 +117,32 @@ describe("recipes not learnable yet", function()
     end)
 end)
 
+describe("recipes already known", function()
+    it("show with the option on, dark grey with (known), and keep their vendor's pin", function()
+        local client = NewClient({ spellbook = { [3001] = true, [3009] = true } }):login()
+        assert.same({}, client:coords(1429))
+        client:setOption("known", true)
+        assert.same({ BOTH, BOTH_2 }, client:coords(1429))
+        assert.same(
+            { "Both Vendor", "Pattern: Simple Bag (known) | ", "Pattern: Red Linen Shirt (known) | 40", HINT },
+            client:hover(1429, BOTH)
+        )
+        local line = client.tooltip.lines[3]
+        assert.same({ 0.35, 0.35, 0.35 }, { line.r, line.g, line.b })
+        assert.same({ 0.35, 0.35, 0.35 }, line.rightColour, "no skill-up colour")
+    end)
+
+    it("leave out the ones an alt knows", function()
+        local alt =
+            { name = "Alt", realm = "Realm", faction = "Alliance", professions = { [TAILORING] = { rank = 45 } } }
+        alt.known = { [3001] = true, [3009] = true }
+        local client = NewClient({ saved = { characters = { ["Alt-Realm"] = alt } }, professions = {} }):login()
+        client:setOption("alts", true)
+        client:setOption("known", true)
+        assert.same({}, client:coords(1429))
+    end)
+end)
+
 describe("the skill in the tooltip", function()
     local RED, ORANGE, YELLOW, GREEN, GREY =
         { 1, 0.125, 0.125 }, { 1, 0.5, 0.25 }, { 1, 1, 0 }, { 0.25, 0.75, 0.25 }, {

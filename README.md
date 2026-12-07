@@ -37,6 +37,7 @@ In HandyNotes' settings under Plugins → Learnable Recipes, or `/lrecipes`:
 |---|---|---|
 | Your other characters too | off | also the recipes your other characters can learn, at vendors of their faction; their names follow the recipe in the tooltip |
 | Recipes you need more skill for | off | also recipes of your professions you cannot learn yet, greyed |
+| Recipes you already know | off | also the recipes you know, dark grey with "(known)", so their vendors keep a pin |
 | Show on the minimap | on | |
 | Icon scale, icon alpha | 1 | times HandyNotes' own |
 

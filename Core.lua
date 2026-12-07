@@ -20,7 +20,7 @@ end
 LibStub("AceEvent-3.0"):Embed(Addon)
 
 ---@type table<string, boolean|number>
-local DEFAULTS = { alts = false, upcoming = false, minimap = true, scale = 1, alpha = 1 }
+local DEFAULTS = { alts = false, upcoming = false, known = false, minimap = true, scale = 1, alpha = 1 }
 
 ---The saved variables, created on first use; every setting falls back to DEFAULTS.
 function Addon.LoadSettings()

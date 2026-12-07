@@ -32,9 +32,10 @@ function Addon.Options()
             desc = { type = "description", name = L.DESC, order = 0 },
             alts = { type = "toggle", name = L.ALTS, desc = L.ALTS_DESC, width = "full", order = 1 },
             upcoming = { type = "toggle", name = L.UPCOMING, desc = L.UPCOMING_DESC, width = "full", order = 2 },
-            minimap = { type = "toggle", name = L.MINIMAP, width = "full", order = 3 },
-            scale = { type = "range", name = L.SCALE, min = 0.25, max = 3, step = 0.05, order = 4 },
-            alpha = { type = "range", name = L.ALPHA, min = 0, max = 1, step = 0.05, order = 5 },
+            known = { type = "toggle", name = L.KNOWN, desc = L.KNOWN_DESC, width = "full", order = 3 },
+            minimap = { type = "toggle", name = L.MINIMAP, width = "full", order = 4 },
+            scale = { type = "range", name = L.SCALE, min = 0.25, max = 3, step = 0.05, order = 5 },
+            alpha = { type = "range", name = L.ALPHA, min = 0, max = 1, step = 0.05, order = 6 },
         },
     }
 end

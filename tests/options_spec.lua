@@ -5,6 +5,7 @@ describe("the options", function()
         local client = NewClient():login()
         assert.is_false(client:option("alts"))
         assert.is_false(client:option("upcoming"))
+        assert.is_false(client:option("known"))
         assert.is_true(client:option("minimap"))
         assert.equal(1, client:option("scale"))
         assert.equal(1, client:option("alpha"))
@@ -13,7 +14,7 @@ describe("the options", function()
     it("list each setting with a label", function()
         local client = NewClient():login()
         local args = client.HandyNotes.options[ADDON_NAME].args
-        for _, key in ipairs({ "alts", "upcoming", "minimap", "scale", "alpha" }) do
+        for _, key in ipairs({ "alts", "upcoming", "known", "minimap", "scale", "alpha" }) do
             assert.is_string(args[key].name, key)
         end
     end)

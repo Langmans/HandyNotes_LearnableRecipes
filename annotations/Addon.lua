@@ -21,6 +21,7 @@
 ---@class AddonSettings
 ---@field alts boolean other characters' recipes too
 ---@field upcoming boolean recipes that need more skill too
+---@field known boolean recipes this character knows too
 ---@field minimap boolean pins on the minimap
 ---@field scale number the pins' scale, times HandyNotes' own
 ---@field alpha number the pins' alpha, times HandyNotes' own

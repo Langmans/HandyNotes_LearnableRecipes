@@ -4,15 +4,15 @@ local Addon = ns
 
 -- The HandyNotes plugin: which vendors get a pin, their tooltip, and a route there on a right
 -- click. A vendor gets a pin when it sells a recipe this character can learn now and does
--- not know (or, with the options, one it needs more skill for, or one another character could
--- learn), and sells to that character's faction.
+-- not know (or, with the options, one it needs more skill for, one it knows, or one another
+-- character could learn), and sells to that character's faction.
 
 local L = Addon.L
 local ICON = "Interface\\Icons\\INV_Scroll_03"
 local EMPTY = {}
 
 -- How a character stands to a recipe of its profession.
-local learn = { now = 1, later = 2 }
+local learn = { now = 1, later = 2, known = 3 }
 
 -- The skill's colour: the profession window's for each skill-up chance, and red for a recipe the
 -- character needs more skill for.
@@ -80,7 +80,8 @@ end
 ---@return integer?
 local function Mine(spellID, recipe, side)
     local state = Learnable(Addon.me, recipe, side)
-    if state and not Addon.KnowsSelf(spellID, recipe) then return state end
+    if not state or not Addon.KnowsSelf(spellID, recipe) then return state end
+    if Addon.db.known then return learn.known end
     return nil
 end
 
@@ -136,7 +137,8 @@ function handler:GetNodes2(uiMapID, minimap)
 end
 
 ---The vendor's name and the recipes to learn there: green for now, grey for later, white when
----only another character can, with the names of the others who can after it. The skill is
+---only another character can, dark grey with "(known)" for one this character knows (with the
+---option), with the names of the others who can after it. The skill is
 ---coloured by the skill-up chance at the rank of the character the line is for (this one, else
 ---the first other).
 ---HandyNotes calls the handler's OnEnter, OnLeave and OnClick with the pin in place of the handler.
@@ -167,11 +169,14 @@ function handler.OnEnter(pin, uiMapID, coord)
                 r, g, b = 0.25, 1, 0.25
             elseif mine == learn.later then
                 r, g, b = 0.5, 0.5, 0.5
+            elseif mine == learn.known then
+                r, g, b = 0.35, 0.35, 0.35
             end
-            local text = names and (recipe.name .. " (" .. names .. ")") or recipe.name
+            local text = mine == learn.known and (recipe.name .. L.KNOWN_SUFFIX) or recipe.name
+            if names then text = text .. " (" .. names .. ")" end
             local skill = recipe.learnedAt > 0 and tostring(recipe.learnedAt) or ""
             local character = mine and Addon.me or first --[[@as AddonCharacter]]
-            local colour = SkillColour(character.professions[recipe.skill].rank, recipe)
+            local colour = mine ~= learn.known and SkillColour(character.professions[recipe.skill].rank, recipe)
             if colour then
                 GameTooltip:AddDoubleLine(text, skill, r, g, b, colour[1], colour[2], colour[3])
             else
