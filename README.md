@@ -5,6 +5,8 @@ WoW: Forever. It puts a pin on the world map and the minimap at every vendor tha
 your character **can learn now** and **does not know yet**, so the map shows where to go next,
 not every recipe vendor in the world.
 
+![Recipe vendor pins in Stormwind City and the tooltip of one, with and without the option for recipes that need more skill](media/example.svg)
+
 - Hover a pin: the vendor, and the recipes to learn there with the skill each needs. Green: you
   can learn it now.
 - Right-click a pin with [TomTom](https://www.curseforge.com/wow/addons/tomtom) installed: a

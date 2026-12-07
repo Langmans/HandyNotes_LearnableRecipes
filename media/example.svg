@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560" font-family="Verdana, Segoe UI, Arial, sans-serif" font-size="12">
+  <title>Example: recipe vendor pins in Stormwind City for an Alliance character, and the tooltip of one, with and without the "Recipes you need more skill for" option</title>
+  <defs>
+    <linearGradient id="tt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1028" stop-opacity="0.96"/>
+      <stop offset="1" stop-color="#050918" stop-opacity="0.96"/>
+    </linearGradient>
+    <g id="pin">
+      <rect x="-8" y="-9" width="16" height="18" rx="3" fill="#d9c08a" stroke="#3a2a10" stroke-width="1.5"/>
+      <line x1="-4" y1="-4" x2="4" y2="-4" stroke="#6b5226" stroke-width="1.4"/>
+      <line x1="-4" y1="0" x2="4" y2="0" stroke="#6b5226" stroke-width="1.4"/>
+      <line x1="-4" y1="4" x2="2" y2="4" stroke="#6b5226" stroke-width="1.4"/>
+    </g>
+    <g id="skip">
+      <circle r="5" fill="none" stroke="#5a5f70" stroke-width="1.5"/>
+    </g>
+    <style>
+      .box { fill: url(#tt); stroke: #8c8c8c; stroke-width: 2; }
+      .map { fill: #2a2d36; stroke: #4a4e5c; stroke-width: 1.5; }
+      .grid { stroke: #343844; stroke-width: 1; }
+      .zone { fill: #8a8fa3; font-size: 13px; font-weight: bold; }
+      .name { fill: #e6e6e6; font-size: 11px; }
+      .dim { fill: #6c7184; font-size: 11px; }
+      .vendor { fill: #ffd100; font-size: 14px; }
+      .now { fill: #40ff40; }
+      .later { fill: #808080; }
+      .skill { text-anchor: end; }
+      .hint { fill: #808080; }
+      .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
+      .note { fill: #8a8fa3; font-size: 11px; }
+    </style>
+  </defs>
+  <rect width="900" height="560" rx="12" fill="#1b1d26"/>
+
+  <text class="col" x="20" y="34">The world map</text>
+  <text class="col" x="460" y="34">Hovering Kendor Kabonka</text>
+
+  <!-- Stormwind City, 400 x 400 for 100% x 100%; vendors at their ItemDB places. -->
+  <rect class="map" x="20" y="50" width="400" height="400" rx="6"/>
+  <g class="grid">
+    <line x1="120" y1="50" x2="120" y2="450"/><line x1="220" y1="50" x2="220" y2="450"/><line x1="320" y1="50" x2="320" y2="450"/>
+    <line x1="20" y1="150" x2="420" y2="150"/><line x1="20" y1="250" x2="420" y2="250"/><line x1="20" y1="350" x2="420" y2="350"/>
+  </g>
+  <text class="zone" x="32" y="72">Stormwind City</text>
+
+  <!-- Recipe vendors without a recipe for this character: no pin. -->
+  <use href="#skip" x="245" y="119"/><text class="dim" x="236" y="123" text-anchor="end">Kaita Deepforge · Blacksmithing</text>
+  <use href="#skip" x="138" y="321"/><text class="dim" x="129" y="319" text-anchor="end">Darian Singh</text><text class="dim" x="129" y="332" text-anchor="end">Engineering</text>
+  <use href="#skip" x="207" y="366"/><text class="dim" x="217" y="384">Maria Lumere · Alchemy</text>
+
+  <!-- Pins. -->
+  <circle cx="319" cy="196" r="15" fill="none" stroke="#ffd100" stroke-width="2"/>
+  <use href="#pin" x="319" y="196"/><text class="name" x="281" y="226">Kendor Kabonka</text>
+  <use href="#pin" x="203" y="284"/><text class="name" x="216" y="288">Catherine Leland</text>
+  <use href="#pin" x="191" y="308"/><text class="name" x="204" y="312">Jessara Cordell</text>
+  <use href="#pin" x="193" y="346"/><text class="name" x="206" y="350">Alexandra Bolero</text>
+
+  <!-- Legend. -->
+  <use href="#pin" x="36" y="476"/><text class="note" x="50" y="480">sells a recipe this character can learn now and does not know</text>
+  <use href="#skip" x="36" y="498"/><text class="note" x="50" y="502">recipe vendor, nothing for this character: no pin (only drawn here)</text>
+
+  <!-- The tooltip, default. -->
+  <line x1="334" y1="196" x2="460" y2="74" stroke="#ffd100" stroke-opacity="0.5" stroke-dasharray="4 4"/>
+  <rect class="box" x="460" y="56" width="420" height="130" rx="4"/>
+  <text class="vendor" x="472" y="78">Kendor Kabonka</text>
+  <text class="now" x="472" y="98">Goretusk Liver Pie</text><text class="now skill" x="868" y="98">50</text>
+  <text class="now" x="472" y="116">Blood Sausage</text><text class="now skill" x="868" y="116">60</text>
+  <text class="now" x="472" y="134">Westfall Stew</text><text class="now skill" x="868" y="134">75</text>
+  <text class="now" x="472" y="152">Crocolisk Steak</text><text class="now skill" x="868" y="152">80</text>
+  <text class="hint" x="472" y="172">Right-click: TomTom waypoint</text>
+
+  <!-- The tooltip with "Recipes you need more skill for". -->
+  <text class="col" x="460" y="216">With "Recipes you need more skill for"</text>
+  <rect class="box" x="460" y="230" width="420" height="274" rx="4"/>
+  <text class="vendor" x="472" y="252">Kendor Kabonka</text>
+  <text class="now" x="472" y="272">Goretusk Liver Pie</text><text class="now skill" x="868" y="272">50</text>
+  <text class="now" x="472" y="290">Blood Sausage</text><text class="now skill" x="868" y="290">60</text>
+  <text class="now" x="472" y="308">Westfall Stew</text><text class="now skill" x="868" y="308">75</text>
+  <text class="now" x="472" y="326">Crocolisk Steak</text><text class="now skill" x="868" y="326">80</text>
+  <text class="later" x="472" y="344">Cooked Crab Claw</text><text class="later skill" x="868" y="344">85</text>
+  <text class="later" x="472" y="362">Murloc Fin Soup</text><text class="later skill" x="868" y="362">90</text>
+  <text class="later" x="472" y="380">Redridge Goulash</text><text class="later skill" x="868" y="380">100</text>
+  <text class="later" x="472" y="398">Seasoned Wolf Kabob</text><text class="later skill" x="868" y="398">100</text>
+  <text class="later" x="472" y="416">Gooey Spider Cake</text><text class="later skill" x="868" y="416">110</text>
+  <text class="later" x="472" y="434">Succulent Pork Ribs</text><text class="later skill" x="868" y="434">110</text>
+  <text class="later" x="472" y="452">Crocolisk Gumbo</text><text class="later skill" x="868" y="452">120</text>
+  <text class="later" x="472" y="470">Curiously Tasty Omelet</text><text class="later skill" x="868" y="470">130</text>
+  <text class="hint" x="472" y="490">Right-click: TomTom waypoint</text>
+
+  <text class="note" x="20" y="532">Classic Era, data from ProfessionDB and ItemDB. An Alliance character with Cooking 80, Tailoring 110 and Enchanting 50,</text>
+  <text class="note" x="20" y="548">who already knows Beer Basted Boar Ribs: that recipe is left out, and the vendors of professions it lacks get no pin.</text>
+</svg>
