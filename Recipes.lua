@@ -51,12 +51,12 @@ end
 local function NewVendor(itemDB, handyNotes, seller)
     local row = itemDB:GetNpcPlaces(seller.id)
     if not row then return false end
+    local name = row.name or seller.name or ("NPC " .. seller.id)
     ---@type AddonVendor|false
     local vendor = false
     for _, place in ipairs(row.places) do
         if place.uiMapID and place.points then
-            vendor = vendor
-                or { name = row.name or seller.name or ("NPC " .. seller.id), side = SIDES[row.side], recipes = {} }
+            if not vendor then vendor = { name = name, side = SIDES[row.side], recipes = {} } end
             for _, point in ipairs(place.points) do
                 Place(handyNotes, place.uiMapID, point.x, point.y, vendor)
             end
