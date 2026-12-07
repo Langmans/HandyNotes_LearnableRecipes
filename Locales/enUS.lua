@@ -13,6 +13,7 @@ Addon.L = {
     KNOWN = "Recipes you already know",
     KNOWN_DESC = "Also show the recipes of your professions you already know, dark grey with (known) in the tooltip, so their vendors keep a pin.",
     KNOWN_SUFFIX = " (known)",
+    REQUIRES_REPUTATION = "Requires %s – %s",
     MINIMAP = "Show on the minimap",
     SCALE = "Icon scale",
     ALPHA = "Icon alpha",

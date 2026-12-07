@@ -143,6 +143,62 @@ describe("recipes already known", function()
     end)
 end)
 
+describe("recipes that need reputation", function()
+    local QUARTERMASTER = Coord(81, 58)
+
+    it("count as later while the standing is too low, with the requirement in red", function()
+        local client = NewClient():login()
+        assert.same({}, client:coords(1423))
+        client:setOption("upcoming", true)
+        assert.same({ QUARTERMASTER }, client:coords(1423))
+        assert.same(
+            { "Quartermaster", "Pattern: Argent Cloak | 30", "Requires Argent Dawn – Exalted", HINT },
+            client:hover(1423, QUARTERMASTER)
+        )
+        local lines = client.tooltip.lines
+        assert.equal(0.5, lines[2].r, "the name grey, as for more skill")
+        assert.same({ 1, 0.125, 0.125 }, { lines[3].r, lines[3].g, lines[3].b })
+    end)
+
+    it("count as now once the standing is met (Classic Era), the requirement grey", function()
+        local client = NewClient({ era = true, standings = { [ARGENT_DAWN] = 8 } }):login()
+        assert.same({ QUARTERMASTER }, client:coords(1423))
+        client:hover(1423, QUARTERMASTER)
+        local lines = client.tooltip.lines
+        assert.equal(0.25, lines[2].r, "learnable now: green")
+        assert.same({ 0.5, 0.5, 0.5 }, { lines[3].r, lines[3].g, lines[3].b })
+    end)
+
+    it("redraw the pins when the standing with such a faction changes, not on every gain", function()
+        local client = NewClient():login()
+        client:fire("UPDATE_FACTION")
+        assert.equal(0, client:redraws())
+        client.standings[ARGENT_DAWN] = 8
+        client:fire("UPDATE_FACTION")
+        assert.equal(1, client:redraws())
+        assert.same({ QUARTERMASTER }, client:coords(1423))
+    end)
+
+    it("show the requirement unchecked, grey, on a line only an alt can learn", function()
+        local alt =
+            { name = "Alt", realm = "Realm", faction = "Alliance", professions = { [TAILORING] = { rank = 100 } } }
+        alt.known = {}
+        local client = NewClient({ saved = { characters = { ["Alt-Realm"] = alt } }, professions = {} }):login()
+        client:setOption("alts", true)
+        assert.same(
+            { "Quartermaster", "Pattern: Argent Cloak (Alt) | 30", "Requires Argent Dawn – Exalted", HINT },
+            client:hover(1423, QUARTERMASTER)
+        )
+        assert.equal(0.5, client.tooltip.lines[3].r)
+    end)
+
+    it("are left alone with an ItemDB that does not say", function()
+        local client = NewClient({ noReputation = true }):login()
+        assert.same({ QUARTERMASTER }, client:coords(1423))
+        assert.equal(3, #client:hover(1423, QUARTERMASTER))
+    end)
+end)
+
 describe("the skill in the tooltip", function()
     local RED, ORANGE, YELLOW, GREEN, GREY =
         { 1, 0.125, 0.125 }, { 1, 0.5, 0.25 }, { 1, 1, 0 }, { 0.25, 0.75, 0.25 }, {

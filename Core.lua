@@ -55,6 +55,7 @@ local EVENTS = {
     "TRADE_SKILL_UPDATE",
     "NEW_RECIPE_LEARNED",
     "GET_ITEM_INFO_RECEIVED",
+    "UPDATE_FACTION",
 }
 
 ---@param _ string the event
@@ -70,10 +71,16 @@ function Addon:ADDON_LOADED(_, name)
     end
 end
 
--- The professions are known by now, and the spellbook says which recipes it holds.
+-- The professions and reputations are known by now, and the spellbook says which recipes it holds.
 function Addon:PLAYER_LOGIN()
     Addon.ReadProfessions()
+    Addon.ReadStandings()
     Addon.ScanSpellbook()
+end
+
+-- Reputation gained or lost: the pins change only when a standing a recipe needs does.
+function Addon:UPDATE_FACTION()
+    if Addon.ReadStandings() then Addon.Refresh() end
 end
 
 function Addon:PLAYER_LOGOUT()

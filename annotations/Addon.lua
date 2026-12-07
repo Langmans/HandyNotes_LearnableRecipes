@@ -5,6 +5,7 @@
 ---The addon's namespace, the `...` every file gets; each file adds its part.
 ---@class Addon
 ---@field NAME string the folder name
+---@field standings table<number, number> per faction a recipe needs, this character's standing (Recipes.lua)
 ---@field SLASH_ALIAS string
 ---@field L table<string, string> the texts (Locales\)
 ---@field db AddonSettings
@@ -46,6 +47,8 @@
 ---@field learnedAt number the skill it is learned at, 0 when the data gives none
 ---@field difficulty? number[] the skill-up tiers { orange, yellow, green, grey }
 ---@field item number the recipe item that teaches it
+---@field faction? number the faction whose reputation buying it needs
+---@field standing? number the standing it needs with that faction (1-8, 8 Exalted)
 
 ---A vendor on the maps; the same table at each of its places.
 ---@class AddonVendor
@@ -85,6 +88,7 @@
 ---The part of LibItemDB-1.0 (addon "ItemDB") the addon reads.
 ---@class AddonItemDB
 ---@field GetNpcPlaces fun(self: AddonItemDB, npcID: number): AddonNpcPlaces?
+---@field GetRequiredReputation? fun(self: AddonItemDB, itemID: number): number?, number? faction and standing (MINOR 47)
 
 ---Where LibItemDB says a creature stands.
 ---@class AddonNpcPlaces

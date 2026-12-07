@@ -17,6 +17,8 @@
 ---@field saved table? the saved variables from an earlier session
 ---@field noTooltipInfo boolean? WoW: Forever without C_TooltipInfo
 ---@field notReady boolean? LibProfessionDB has no data
+---@field noReputation boolean? LibItemDB without GetRequiredReputation
+---@field standings table<number, number>? faction -> standing (1-8); default Neutral (4)
 
 local ALREADY_KNOWN = "Already known"
 
@@ -63,7 +65,14 @@ RECIPES = {
     [3008] = { TAILORING, { name = "Dropped Gloves", requiredSkill = 30 }, 2008, nil },
     -- No skill given: learnable from the start.
     [3009] = { TAILORING, { name = "Simple Bag" }, 2009, { 100 } },
+    -- Needs Argent Dawn at Exalted (REPUTATION).
+    [3011] = { TAILORING, { name = "Argent Cloak", requiredSkill = 30 }, 2011, { 106 } },
 }
+
+-- The reputation recipe items need, as LibItemDB gives it: item -> faction, standing (8 Exalted).
+ARGENT_DAWN = 529
+REPUTATION = { [2011] = { ARGENT_DAWN, 8 } }
+local FACTION_NAMES = { [ARGENT_DAWN] = "Argent Dawn" }
 
 -- Where LibItemDB places the vendors; 103 has no row, 104 only a dungeon.
 NPCS = {
@@ -82,11 +91,14 @@ NPCS = {
 -- Recipe 3003 is also sold by a vendor standing exactly where vendor 100 stands.
 RECIPES[3003][4] = { 101, 105 }
 NPCS[105] = { side = "", places = { { uiMapID = 1429, points = { { x = 50, y = 50 } } } } }
+-- The Argent Dawn's quartermaster, in the Eastern Plaguelands.
+NPCS[106] = { name = "Quartermaster", side = "AH", places = { { uiMapID = 1423, points = { { x = 81, y = 58 } } } } }
 
 ---The libraries the addon finds through LibStub.
 ---@param notReady boolean?
+---@param noReputation boolean? an ItemDB from before GetRequiredReputation
 ---@return table professionDB, table itemDB
-local function Libraries(notReady)
+local function Libraries(notReady, noReputation)
     local professionDB = {}
     function professionDB:IsReady()
         return not notReady
@@ -124,6 +136,12 @@ local function Libraries(notReady)
     function itemDB:GetNpcPlaces(npcID)
         return NPCS[npcID]
     end
+    if not noReputation then
+        function itemDB:GetRequiredReputation(itemID)
+            local need = REPUTATION[itemID]
+            if need then return need[1], need[2] end
+        end
+    end
     return professionDB, itemDB
 end
 
@@ -152,7 +170,7 @@ function NewClient(options)
 
     _G[name .. "DB"] = options.saved
 
-    local professionDB, itemDB = Libraries(options.notReady)
+    local professionDB, itemDB = Libraries(options.notReady, options.noReputation)
     local handyNotes = { plugins = {}, options = {} }
     function handyNotes:RegisterPluginDB(pluginName, handler, optionsTable)
         assert(not self.plugins[pluginName], pluginName .. " is already registered")
@@ -262,6 +280,25 @@ function NewClient(options)
         end
     else
         _G.GetNumSkillLines, _G.GetSkillLineInfo = nil, nil
+    end
+
+    -- Reputation: client.standings, faction -> standing. WoW: Forever asks C_Reputation (a table),
+    -- Classic Era GetFactionInfoByID (name, description, standing).
+    client.standings = options.standings or {}
+    _G.FACTION_STANDING_LABEL4, _G.FACTION_STANDING_LABEL8 = "Neutral", "Exalted"
+    if options.era then
+        _G.C_Reputation = nil
+        _G.GetFactionInfoByID = function(factionID)
+            return FACTION_NAMES[factionID], "", client.standings[factionID] or 4
+        end
+    else
+        _G.GetFactionInfoByID = nil
+        _G.C_Reputation = {
+            GetFactionDataByID = function(factionID)
+                local name = FACTION_NAMES[factionID]
+                return name and { name = name, reaction = client.standings[factionID] or 4 }
+            end,
+        }
     end
 
     _G.C_SpellBook = {

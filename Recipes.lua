@@ -13,6 +13,10 @@ local SIDES = { A = "Alliance", H = "Horde" }
 Addon.recipes = {}
 Addon.maps = {}
 Addon.skills = {}
+-- The factions recipes need reputation with, and this character's standing with each (1-8; 0
+-- until read at login), kept by Characters.lua.
+---@type table<number, number>
+Addon.standings = {}
 
 ---Recipes by profession, then the skill they are learned at, then name.
 ---@param a number
@@ -83,12 +87,19 @@ function Addon.LoadRecipes()
         local sources = item and professionDB:GetRecipeSources(spellID)
         local sellers = sources and sources.vendor
         if item and sellers then
+            local faction, standing
+            if itemDB.GetRequiredReputation then
+                faction, standing = itemDB:GetRequiredReputation(item)
+            end
+            if faction then Addon.standings[faction] = 0 end
             Addon.recipes[spellID] = {
                 name = professionDB:GetName(skill, spellID) or entry.name or ("Recipe " .. spellID),
                 skill = skill,
                 learnedAt = entry.requiredSkill or 0,
                 difficulty = entry.difficulty,
                 item = item,
+                faction = faction,
+                standing = standing,
             }
             Addon.skills[skill] = true
             for _, seller in ipairs(sellers) do

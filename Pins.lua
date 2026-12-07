@@ -74,12 +74,24 @@ local function SkillColour(rank, recipe)
     return skillColours.trivial
 end
 
+---Whether this character has the standing a recipe needs to be bought (true when it needs none).
+---@param recipe AddonRecipe
+---@return boolean
+local function Reputed(recipe)
+    local faction, needed = recipe.faction, recipe.standing
+    if not faction or not needed then return true end
+    return Addon.standings[faction] >= needed
+end
+
+---How this character stands to a recipe at a vendor: now, later (more skill or reputation
+---needed, with the option), known (with the option), or nil.
 ---@param spellID number
 ---@param recipe AddonRecipe
 ---@param side string?
 ---@return integer?
 local function Mine(spellID, recipe, side)
     local state = Learnable(Addon.me, recipe, side)
+    if state == learn.now and not Reputed(recipe) then state = Addon.db.upcoming and learn.later or nil end
     if not state or not Addon.KnowsSelf(spellID, recipe) then return state end
     if Addon.db.known then return learn.known end
     return nil
@@ -136,6 +148,25 @@ function handler:GetNodes2(uiMapID, minimap)
     return NextPin, Addon.maps[uiMapID] or EMPTY
 end
 
+---The tooltip line under a recipe that needs reputation: the faction and the standing, by the
+---game's own names; red while this character lacks it, else grey (also for another character's,
+---which is not known).
+---@param faction number
+---@param needed number the standing, 1-8
+---@param lacking boolean
+local function AddReputation(faction, needed, lacking)
+    ---@type string
+    local name = Addon.Faction(faction) or ("Faction " .. faction)
+    ---@type string
+    local standing = _G["FACTION_STANDING_LABEL" .. needed] or tostring(needed)
+    local text = L.REQUIRES_REPUTATION:format(name, standing)
+    if lacking then
+        GameTooltip:AddLine(text, 1, 0.125, 0.125)
+    else
+        GameTooltip:AddLine(text, 0.5, 0.5, 0.5)
+    end
+end
+
 ---The vendor's name and the recipes to learn there: green for now, grey for later, white when
 ---only another character can, dark grey with "(known)" for one this character knows (with the
 ---option), with the names of the others who can after it. The skill is
@@ -182,6 +213,8 @@ function handler.OnEnter(pin, uiMapID, coord)
             else
                 GameTooltip:AddDoubleLine(text, skill, r, g, b, r, g, b)
             end
+            local faction, needed = recipe.faction, recipe.standing
+            if faction and needed then AddReputation(faction, needed, mine ~= nil and not Reputed(recipe)) end
         end
     end
     GameTooltip:AddLine(L.ROUTE_HINT, 0.5, 0.5, 0.5)

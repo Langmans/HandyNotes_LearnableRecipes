@@ -11,3 +11,5 @@
   else the game's own waypoint.
 - The tooltip colours each recipe's skill by its skill-up chance at your skill (an alt's for an
   alt's line), red when you need more skill.
+- A recipe that needs reputation shows the faction and standing under it, red while yours is too
+  low, and counts as one for later until it is met (ItemDB's GetRequiredReputation).

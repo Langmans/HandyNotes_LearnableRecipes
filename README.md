@@ -18,6 +18,9 @@ not every recipe vendor in the world.
 - Hover a pin: the vendor, and the recipes to learn there with the skill each needs. Green: you
   can learn it now. The skill has the colour of the skill-up chance at your skill, as in the
   profession window (orange, yellow, green, grey), or red when you need more skill.
+- A recipe that needs reputation says so under it ("Requires Argent Dawn – Exalted"), red while
+  your standing is too low. Until then it counts as a recipe for later, like one that needs more
+  skill.
 - Right-click a pin: a route to the vendor, through the route or waypoint addon you have —
   Shortest Path Forever, Polestar, Move Fast, Waypoint UI, Carbonite or TomTom — else the game's
   own waypoint ([LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0) picks it).

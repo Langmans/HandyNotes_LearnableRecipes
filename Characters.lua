@@ -206,3 +206,33 @@ function Addon.ItemLoaded(itemID)
     pending[itemID] = nil
     return true
 end
+
+---A faction's name and this character's standing with it (1-8; 0 when the client does not say).
+---WoW: Forever answers through C_Reputation, Classic Era through GetFactionInfoByID.
+---@param factionID number
+---@return string? name
+---@return number standing
+function Addon.Faction(factionID)
+    if C_Reputation and C_Reputation.GetFactionDataByID then
+        local data = C_Reputation.GetFactionDataByID(factionID)
+        return data and data.name, data and data.reaction or 0
+    end
+    ---@diagnostic disable-next-line: wrong-flavor-api
+    local name, _, standing = GetFactionInfoByID(factionID)
+    return name, standing or 0
+end
+
+---Reads the standing with every faction a recipe needs. Whether any changed, so the pins are
+---drawn again only then: UPDATE_FACTION comes with every bit of reputation gained.
+---@return boolean
+function Addon.ReadStandings()
+    local changed = false
+    for factionID, last in pairs(Addon.standings) do
+        local _, standing = Addon.Faction(factionID)
+        if standing ~= last then
+            Addon.standings[factionID] = standing
+            changed = true
+        end
+    end
+    return changed
+end
