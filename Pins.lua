@@ -14,6 +14,16 @@ local EMPTY = {}
 -- How a character stands to a recipe of its profession.
 local learn = { now = 1, later = 2 }
 
+-- The skill's colour: the profession window's for each skill-up chance, and red for a recipe the
+-- character needs more skill for.
+local skillColours = {
+    unlearnable = { 1, 0.125, 0.125 },
+    optimal = { 1, 0.5, 0.25 },
+    medium = { 1, 1, 0 },
+    easy = { 0.25, 0.75, 0.25 },
+    trivial = { 0.5, 0.5, 0.5 },
+}
+
 ---The player's other characters, with the option on; refilled for each map and tooltip.
 ---@type AddonCharacter[]
 local others = {}
@@ -47,6 +57,21 @@ local function Learnable(character, recipe, side)
     if profession.rank >= recipe.learnedAt then return learn.now end
     if Addon.db.upcoming then return learn.later end
     return nil
+end
+
+---The colour of a recipe's skill for a character with a rank in its profession; nil without
+---skill-up data.
+---@param rank number
+---@param recipe AddonRecipe
+---@return number[]?
+local function SkillColour(rank, recipe)
+    if rank < recipe.learnedAt then return skillColours.unlearnable end
+    local tiers = recipe.difficulty
+    if not tiers then return nil end
+    if rank < tiers[2] then return skillColours.optimal end
+    if rank < tiers[3] then return skillColours.medium end
+    if rank < tiers[4] then return skillColours.easy end
+    return skillColours.trivial
 end
 
 ---@param spellID number
@@ -111,7 +136,9 @@ function handler:GetNodes2(uiMapID, minimap)
 end
 
 ---The vendor's name and the recipes to learn there: green for now, grey for later, white when
----only another character can, with the names of the others who can after it.
+---only another character can, with the names of the others who can after it. The skill is
+---coloured by the skill-up chance at the rank of the character the line is for (this one, else
+---the first other).
 ---HandyNotes calls the handler's OnEnter, OnLeave and OnClick with the pin in place of the handler.
 ---@param pin Frame
 ---@param uiMapID number
@@ -126,10 +153,12 @@ function handler.OnEnter(pin, uiMapID, coord)
     for _, spellID in ipairs(vendor.recipes) do
         local recipe = Addon.recipes[spellID]
         local mine = Mine(spellID, recipe, vendor.side)
-        local names
+        ---@type string?, AddonCharacter?
+        local names, first
         for _, character in ipairs(others) do
             if Theirs(character, spellID, recipe, vendor.side) then
                 names = names and (names .. ", " .. character.name) or character.name
+                first = first or character
             end
         end
         if mine or names then
@@ -141,7 +170,13 @@ function handler.OnEnter(pin, uiMapID, coord)
             end
             local text = names and (recipe.name .. " (" .. names .. ")") or recipe.name
             local skill = recipe.learnedAt > 0 and tostring(recipe.learnedAt) or ""
-            GameTooltip:AddDoubleLine(text, skill, r, g, b, r, g, b)
+            local character = mine and Addon.me or first --[[@as AddonCharacter]]
+            local colour = SkillColour(character.professions[recipe.skill].rank, recipe)
+            if colour then
+                GameTooltip:AddDoubleLine(text, skill, r, g, b, colour[1], colour[2], colour[3])
+            else
+                GameTooltip:AddDoubleLine(text, skill, r, g, b, r, g, b)
+            end
         end
     end
     GameTooltip:AddLine(L.ROUTE_HINT, 0.5, 0.5, 0.5)

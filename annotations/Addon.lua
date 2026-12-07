@@ -43,6 +43,7 @@
 ---@field name string
 ---@field skill number the profession's skill line
 ---@field learnedAt number the skill it is learned at, 0 when the data gives none
+---@field difficulty? number[] the skill-up tiers { orange, yellow, green, grey }
 ---@field item number the recipe item that teaches it
 
 ---A vendor on the maps; the same table at each of its places.
@@ -70,6 +71,7 @@
 ---@class AddonProfessionRecipe
 ---@field name? string
 ---@field requiredSkill? number
+---@field difficulty? number[] { orange, yellow, green, grey }
 
 ---Where LibProfessionDB says a recipe comes from, by kind; only `vendor` is read.
 ---@class AddonRecipeSources

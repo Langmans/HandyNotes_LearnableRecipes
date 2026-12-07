@@ -25,13 +25,34 @@ TAILORING, COOKING = 197, 185
 local PROFESSION_NAMES = { [TAILORING] = "Tailoring", [COOKING] = "Cooking" }
 
 -- The recipes LibProfessionDB holds: spell ID -> profession, entry, recipe item, vendors.
+-- difficulty: the skill-up tiers { orange, yellow, green, grey }.
 RECIPES = {
-    [3001] = { TAILORING, { name = "Red Linen Shirt", requiredSkill = 40 }, 2001, { 100 } },
-    [3002] = { TAILORING, { name = "Blue Linen Vest", requiredSkill = 55 }, 2002, { 100 } },
+    [3001] = {
+        TAILORING,
+        { name = "Red Linen Shirt", requiredSkill = 40, difficulty = { 40, 65, 80, 95 } },
+        2001,
+        { 100 },
+    },
+    [3002] = {
+        TAILORING,
+        { name = "Blue Linen Vest", requiredSkill = 55, difficulty = { 55, 70, 85, 100 } },
+        2002,
+        { 100 },
+    },
     [3003] = { TAILORING, { name = "Haunting Silk", requiredSkill = 150 }, 2003, { 101 } },
-    [3004] = { COOKING, { name = "Westfall Stew", requiredSkill = 75 }, 2004, { 102 } },
+    [3004] = {
+        COOKING,
+        { name = "Westfall Stew", requiredSkill = 75, difficulty = { 75, 115, 135, 155 } },
+        2004,
+        { 102 },
+    },
     -- The same skill as Westfall Stew: sorted by name.
-    [3010] = { COOKING, { name = "Boar Ribs", requiredSkill = 75 }, 2010, { 102 } },
+    [3010] = {
+        COOKING,
+        { name = "Boar Ribs", requiredSkill = 75, difficulty = { 75, 80, 100, 120 } },
+        2010,
+        { 102 },
+    },
     -- Never in the game (IsHiddenRecipe).
     [3005] = { TAILORING, { name = "Hidden Robe", requiredSkill = 10 }, 2005, { 100 } },
     -- Taught by a trainer: no recipe item.
@@ -361,8 +382,9 @@ function NewClient(options)
     function tooltip:AddLine(text, r, g, b)
         self.lines[#self.lines + 1] = { text = text, r = r, g = g, b = b }
     end
-    function tooltip:AddDoubleLine(left, right, r, g, b)
-        self.lines[#self.lines + 1] = { text = left, right = right, r = r, g = g, b = b }
+    function tooltip:AddDoubleLine(left, right, r, g, b, rightR, rightG, rightB)
+        self.lines[#self.lines + 1] =
+            { text = left, right = right, r = r, g = g, b = b, rightColour = { rightR, rightG, rightB } }
     end
     function tooltip:Show()
         self.shown = true

@@ -8,7 +8,8 @@ not every recipe vendor in the world.
 ![Recipe vendor pins in Stormwind City and the tooltip of one, with and without the option for recipes that need more skill](media/example.svg)
 
 - Hover a pin: the vendor, and the recipes to learn there with the skill each needs. Green: you
-  can learn it now.
+  can learn it now. The skill has the colour of the skill-up chance at your skill, as in the
+  profession window (orange, yellow, green, grey), or red when you need more skill.
 - Right-click a pin: a route to the vendor, through the route or waypoint addon you have —
   Shortest Path Forever, Polestar, Move Fast, Waypoint UI, Carbonite or TomTom — else the game's
   own waypoint ([LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0) picks it).

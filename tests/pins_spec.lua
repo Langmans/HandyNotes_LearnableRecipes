@@ -117,6 +117,59 @@ describe("recipes not learnable yet", function()
     end)
 end)
 
+describe("the skill in the tooltip", function()
+    local RED, ORANGE, YELLOW, GREEN, GREY =
+        { 1, 0.125, 0.125 }, { 1, 0.5, 0.25 }, { 1, 1, 0 }, { 0.25, 0.75, 0.25 }, {
+            0.5,
+            0.5,
+            0.5,
+        }
+
+    ---The colour of the skill on the line of a recipe, hovering the vendor of map 1429.
+    ---@param client table
+    ---@param recipe string
+    ---@return number[]?
+    local function skillColour(client, recipe)
+        client:hover(1429, BOTH)
+        for _, line in ipairs(client.tooltip.lines) do
+            if line.text == "Pattern: " .. recipe then return line.rightColour end
+        end
+    end
+
+    it("has the colour of the skill-up chance at the character's skill", function()
+        local client = NewClient():login()
+        assert.same(ORANGE, skillColour(client, "Red Linen Shirt"), "50: orange up to 65")
+        for rank, colour in pairs({ [70] = YELLOW, [85] = GREEN, [95] = GREY }) do
+            client.professions[TAILORING] = rank
+            client:fire("SKILL_LINES_CHANGED")
+            assert.same(colour, skillColour(client, "Red Linen Shirt"), "at " .. rank)
+        end
+    end)
+
+    it("is red when the character needs more skill; the name stays grey", function()
+        local client = NewClient():login()
+        client:setOption("upcoming", true)
+        client:hover(1429, BOTH)
+        assert.same(RED, skillColour(client, "Blue Linen Vest"))
+        assert.equal(0.5, client.tooltip.lines[4].r)
+    end)
+
+    it("takes the alt's skill on a line only an alt can learn", function()
+        local alt = { name = "Alt", realm = "Realm", faction = "Horde", professions = { [COOKING] = { rank = 100 } } }
+        alt.known = {}
+        local client = NewClient({ saved = { characters = { ["Alt-Realm"] = alt } } }):login()
+        client:setOption("alts", true)
+        client:hover(1454, Coord(60, 70))
+        assert.same(GREEN, client.tooltip.lines[2].rightColour, "Boar Ribs at 100: green")
+        assert.same(ORANGE, client.tooltip.lines[3].rightColour, "Westfall Stew at 100: orange")
+    end)
+
+    it("keeps the line's colour without skill-up data", function()
+        local client = NewClient():login()
+        assert.same({ 0.25, 1, 0.25 }, skillColour(client, "Simple Bag"))
+    end)
+end)
+
 describe("alts", function()
     local ALT = {
         name = "Alt",

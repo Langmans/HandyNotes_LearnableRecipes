@@ -87,6 +87,7 @@ function Addon.LoadRecipes()
                 name = professionDB:GetName(skill, spellID) or entry.name or ("Recipe " .. spellID),
                 skill = skill,
                 learnedAt = entry.requiredSkill or 0,
+                difficulty = entry.difficulty,
                 item = item,
             }
             Addon.skills[skill] = true

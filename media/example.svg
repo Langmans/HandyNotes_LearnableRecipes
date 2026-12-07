@@ -25,6 +25,8 @@
       .now { fill: #40ff40; }
       .later { fill: #808080; }
       .skill { text-anchor: end; }
+      .optimal { fill: #ff8040; }
+      .unlearnable { fill: #ff2020; }
       .hint { fill: #808080; }
       .col { fill: #d8d8e0; font-size: 14px; font-weight: bold; }
       .note { fill: #8a8fa3; font-size: 11px; }
@@ -63,28 +65,28 @@
   <line x1="334" y1="196" x2="460" y2="74" stroke="#ffd100" stroke-opacity="0.5" stroke-dasharray="4 4"/>
   <rect class="box" x="460" y="56" width="420" height="130" rx="4"/>
   <text class="vendor" x="472" y="78">Kendor Kabonka</text>
-  <text class="now" x="472" y="98">Goretusk Liver Pie</text><text class="now skill" x="868" y="98">50</text>
-  <text class="now" x="472" y="116">Blood Sausage</text><text class="now skill" x="868" y="116">60</text>
-  <text class="now" x="472" y="134">Westfall Stew</text><text class="now skill" x="868" y="134">75</text>
-  <text class="now" x="472" y="152">Crocolisk Steak</text><text class="now skill" x="868" y="152">80</text>
+  <text class="now" x="472" y="98">Goretusk Liver Pie</text><text class="optimal skill" x="868" y="98">50</text>
+  <text class="now" x="472" y="116">Blood Sausage</text><text class="optimal skill" x="868" y="116">60</text>
+  <text class="now" x="472" y="134">Westfall Stew</text><text class="optimal skill" x="868" y="134">75</text>
+  <text class="now" x="472" y="152">Crocolisk Steak</text><text class="optimal skill" x="868" y="152">80</text>
   <text class="hint" x="472" y="172">Right-click: route there</text>
 
   <!-- The tooltip with "Recipes you need more skill for". -->
   <text class="col" x="460" y="216">With "Recipes you need more skill for"</text>
   <rect class="box" x="460" y="230" width="420" height="274" rx="4"/>
   <text class="vendor" x="472" y="252">Kendor Kabonka</text>
-  <text class="now" x="472" y="272">Goretusk Liver Pie</text><text class="now skill" x="868" y="272">50</text>
-  <text class="now" x="472" y="290">Blood Sausage</text><text class="now skill" x="868" y="290">60</text>
-  <text class="now" x="472" y="308">Westfall Stew</text><text class="now skill" x="868" y="308">75</text>
-  <text class="now" x="472" y="326">Crocolisk Steak</text><text class="now skill" x="868" y="326">80</text>
-  <text class="later" x="472" y="344">Cooked Crab Claw</text><text class="later skill" x="868" y="344">85</text>
-  <text class="later" x="472" y="362">Murloc Fin Soup</text><text class="later skill" x="868" y="362">90</text>
-  <text class="later" x="472" y="380">Redridge Goulash</text><text class="later skill" x="868" y="380">100</text>
-  <text class="later" x="472" y="398">Seasoned Wolf Kabob</text><text class="later skill" x="868" y="398">100</text>
-  <text class="later" x="472" y="416">Gooey Spider Cake</text><text class="later skill" x="868" y="416">110</text>
-  <text class="later" x="472" y="434">Succulent Pork Ribs</text><text class="later skill" x="868" y="434">110</text>
-  <text class="later" x="472" y="452">Crocolisk Gumbo</text><text class="later skill" x="868" y="452">120</text>
-  <text class="later" x="472" y="470">Curiously Tasty Omelet</text><text class="later skill" x="868" y="470">130</text>
+  <text class="now" x="472" y="272">Goretusk Liver Pie</text><text class="optimal skill" x="868" y="272">50</text>
+  <text class="now" x="472" y="290">Blood Sausage</text><text class="optimal skill" x="868" y="290">60</text>
+  <text class="now" x="472" y="308">Westfall Stew</text><text class="optimal skill" x="868" y="308">75</text>
+  <text class="now" x="472" y="326">Crocolisk Steak</text><text class="optimal skill" x="868" y="326">80</text>
+  <text class="later" x="472" y="344">Cooked Crab Claw</text><text class="unlearnable skill" x="868" y="344">85</text>
+  <text class="later" x="472" y="362">Murloc Fin Soup</text><text class="unlearnable skill" x="868" y="362">90</text>
+  <text class="later" x="472" y="380">Redridge Goulash</text><text class="unlearnable skill" x="868" y="380">100</text>
+  <text class="later" x="472" y="398">Seasoned Wolf Kabob</text><text class="unlearnable skill" x="868" y="398">100</text>
+  <text class="later" x="472" y="416">Gooey Spider Cake</text><text class="unlearnable skill" x="868" y="416">110</text>
+  <text class="later" x="472" y="434">Succulent Pork Ribs</text><text class="unlearnable skill" x="868" y="434">110</text>
+  <text class="later" x="472" y="452">Crocolisk Gumbo</text><text class="unlearnable skill" x="868" y="452">120</text>
+  <text class="later" x="472" y="470">Curiously Tasty Omelet</text><text class="unlearnable skill" x="868" y="470">130</text>
   <text class="hint" x="472" y="490">Right-click: route there</text>
 
   <text class="note" x="20" y="532">Classic Era, data from ProfessionDB and ItemDB. An Alliance character with Cooking 80, Tailoring 110 and Enchanting 50,</text>
