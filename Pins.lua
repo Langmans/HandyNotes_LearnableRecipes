@@ -2,8 +2,8 @@ local addonName, ns = ...
 ---@type Addon
 local Addon = ns
 
--- The HandyNotes plugin: which vendors get a pin, their tooltip, and a TomTom waypoint on a
--- right click. A vendor gets a pin when it sells a recipe this character can learn now and does
+-- The HandyNotes plugin: which vendors get a pin, their tooltip, and a route there on a right
+-- click. A vendor gets a pin when it sells a recipe this character can learn now and does
 -- not know (or, with the options, one it needs more skill for, or one another character could
 -- learn), and sells to that character's faction.
 
@@ -144,7 +144,7 @@ function handler.OnEnter(pin, uiMapID, coord)
             GameTooltip:AddDoubleLine(text, skill, r, g, b, r, g, b)
         end
     end
-    if TomTom then GameTooltip:AddLine(L.TOMTOM_HINT, 0.5, 0.5, 0.5) end
+    GameTooltip:AddLine(L.ROUTE_HINT, 0.5, 0.5, 0.5)
     GameTooltip:Show()
 end
 
@@ -152,18 +152,20 @@ function handler:OnLeave()
     GameTooltip:Hide()
 end
 
----A right click sets a TomTom waypoint at the vendor.
+---A right click sends the player to the vendor, through the route or waypoint addon they have
+---(LibGoThere-1.0 picks it; at the least the game's own waypoint or a map pin link).
 ---@param _ Frame the pin
 ---@param button string
 ---@param down boolean
 ---@param uiMapID number
 ---@param coord number
 function handler.OnClick(_, button, down, uiMapID, coord)
-    if button ~= "RightButton" or down or not TomTom then return end
+    if button ~= "RightButton" or down then return end
     local vendor = Addon.maps[uiMapID][coord]
     local handyNotes = LibStub("AceAddon-3.0"):GetAddon("HandyNotes") --[[@as AddonHandyNotes]]
     local x, y = handyNotes:getXY(coord)
-    TomTom:AddWaypoint(uiMapID, x, y, { title = vendor.name, from = L.TITLE, minimap = true, world = true })
+    local goThere = LibStub("LibGoThere-1.0") --[[@as AddonGoThere]]
+    goThere:Navigate(addonName, uiMapID, x, y, vendor.name)
 end
 
 ---Registers the plugin with HandyNotes, its options under HandyNotes' Plugins page.

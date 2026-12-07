@@ -13,5 +13,5 @@ Addon.L = {
     MINIMAP = "Show on the minimap",
     SCALE = "Icon scale",
     ALPHA = "Icon alpha",
-    TOMTOM_HINT = "Right-click: TomTom waypoint",
+    ROUTE_HINT = "Right-click: route there",
 }

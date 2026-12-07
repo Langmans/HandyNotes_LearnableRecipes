@@ -1,6 +1,6 @@
 ---@meta
 -- Editor-only types: the saved variables, the vendors Recipes.lua builds, and the parts of
--- HandyNotes, the two data libraries and TomTom the addon calls. Not in the .toc.
+-- HandyNotes, the two data libraries and LibGoThere the addon calls. Not in the .toc.
 
 ---The addon's namespace, the `...` every file gets; each file adds its part.
 ---@class Addon
@@ -95,12 +95,9 @@
 ---@field points? {x: number, y: number}[]
 ---@field instance? string
 
----The part of TomTom the addon calls.
----@class AddonTomTom
----@field AddWaypoint fun(self: AddonTomTom, uiMapID: number, x: number, y: number, options: table)
-
----@type AddonTomTom?
-TomTom = nil
+---The part of LibGoThere-1.0 (embedded, Libs\) the addon calls.
+---@class AddonGoThere
+---@field Navigate fun(self: AddonGoThere, owner: string, uiMapID: number, x: number, y: number, label: string?): string?, string?
 
 ---WoW: Forever's name constants; the language server's stubs lack them.
 ---@class Constants

@@ -5,12 +5,13 @@
 ## Author: Langmans
 ## Version: @project-version@
 ## Dependencies: HandyNotes, ProfessionDB, ItemDB
-## OptionalDeps: TomTom
+## OptionalDeps: ShortestPathForever, Polestar, MoveFast, WaypointUI, Carbonite, TomTom
 ## SavedVariables: HandyNotes_LearnableRecipesDB
 ## IconTexture: Interface\Icons\INV_Scroll_03
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/HandyNotes_LearnableRecipes
 
+Libs\LibGoThere-1.0\lib.xml
 Locales\enUS.lua
 Core.lua
 Recipes.lua

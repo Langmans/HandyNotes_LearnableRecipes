@@ -2,6 +2,7 @@
 -- The character is an Alliance tailor at 50 unless a test says otherwise (tests/wow.lua has the data).
 
 local BOTH, BOTH_2, SAME_SPOT = Coord(50, 50), Coord(52.5, 60), Coord(50, 50.01)
+local HINT = "Right-click: route there"
 
 describe("the pins", function()
     it("register with HandyNotes under the addon's folder name", function()
@@ -65,6 +66,7 @@ describe("the pins", function()
             "Pattern: Simple Bag | ",
             "Pattern: Red Linen Shirt | 40",
             "Pattern: Blue Linen Vest | 55",
+            HINT,
         }, texts)
         assert.is_nil(client.ns.recipes[3006])
         assert.is_nil(client.ns.recipes[3008])
@@ -142,7 +144,7 @@ describe("alts", function()
         client:setOption("alts", true)
         assert.same({ Coord(60, 70) }, client:coords(1454))
         assert.same(
-            { "Horde Vendor", "Pattern: Boar Ribs (Alt) | 75", "Pattern: Westfall Stew (Alt) | 75" },
+            { "Horde Vendor", "Pattern: Boar Ribs (Alt) | 75", "Pattern: Westfall Stew (Alt) | 75", HINT },
             client:hover(1454, Coord(60, 70))
         )
         assert.same(1, client.tooltip.lines[2].r, "only an alt can learn it: white")
@@ -152,7 +154,7 @@ describe("alts", function()
         local client = NewClient({ saved = saved() }):login()
         client:setOption("alts", true)
         assert.same(
-            { "Both Vendor", "Pattern: Simple Bag | ", "Pattern: Red Linen Shirt (Alt) | 40" },
+            { "Both Vendor", "Pattern: Simple Bag | ", "Pattern: Red Linen Shirt (Alt) | 40", HINT },
             client:hover(1429, BOTH)
         )
     end)
@@ -170,7 +172,7 @@ describe("the tooltip", function()
     it("names the vendor and the recipes to learn there, by profession and skill", function()
         local client = NewClient():login()
         local texts, pin = client:hover(1429, BOTH)
-        assert.same({ "Both Vendor", "Pattern: Simple Bag | ", "Pattern: Red Linen Shirt | 40" }, texts)
+        assert.same({ "Both Vendor", "Pattern: Simple Bag | ", "Pattern: Red Linen Shirt | 40", HINT }, texts)
         assert.equal(pin, client.tooltip.owner)
         assert.equal("ANCHOR_RIGHT", client.tooltip.anchor)
         assert.is_true(client.tooltip.shown)
@@ -184,24 +186,16 @@ describe("the tooltip", function()
         assert.equal("ANCHOR_LEFT", client.tooltip.anchor)
     end)
 
-    it("says a right click sets a TomTom waypoint, when TomTom is there", function()
-        local client = NewClient({ tomtom = true }):login()
+    it("says a right click routes there, and the click hands the vendor to LibGoThere", function()
+        local client = NewClient():login()
         local texts, pin = client:hover(1429, BOTH)
-        assert.equal("Right-click: TomTom waypoint", texts[#texts])
+        assert.equal(HINT, texts[#texts])
         local handler = client:handler()
         handler.OnClick(pin, "RightButton", true, 1429, BOTH)
         handler.OnClick(pin, "LeftButton", false, 1429, BOTH)
-        assert.same({}, client.waypoints)
+        assert.same({}, client.routes)
         handler.OnClick(pin, "RightButton", false, 1429, BOTH_2)
-        assert.same({ { 1429, 0.525, 0.6, "Both Vendor" } }, client.waypoints)
-    end)
-
-    it("and nothing about TomTom without it; a click then does nothing", function()
-        local client = NewClient():login()
-        local texts, pin = client:hover(1429, BOTH)
-        assert.equal(3, #texts)
-        client:handler().OnClick(pin, "RightButton", false, 1429, BOTH)
-        assert.same({}, client.waypoints)
+        assert.same({ { ADDON_NAME, 1429, 0.525, 0.6, "Both Vendor" } }, client.routes)
     end)
 
     it("stays empty for a coordinate the addon has no vendor at", function()

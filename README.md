@@ -9,8 +9,9 @@ not every recipe vendor in the world.
 
 - Hover a pin: the vendor, and the recipes to learn there with the skill each needs. Green: you
   can learn it now.
-- Right-click a pin with [TomTom](https://www.curseforge.com/wow/addons/tomtom) installed: a
-  waypoint to the vendor.
+- Right-click a pin: a route to the vendor, through the route or waypoint addon you have —
+  Shortest Path Forever, Polestar, Move Fast, Waypoint UI, Carbonite or TomTom — else the game's
+  own waypoint ([LibGoThere-1.0](https://github.com/Langmans/LibGoThere-1.0) picks it).
 - Vendors that do not sell to your faction get no pin.
 
 ## Requirements
@@ -52,6 +53,8 @@ No single source is complete, so four answer, and the first that says "known" wi
 - `Characters.lua` keeps each character's professions and known recipes in the saved variables
   (`characters`, keyed "Name-Realm", or the full name alone on WoW: Forever, which has no realms).
 - `Pins.lua` is the HandyNotes handler; `Options.lua` the AceConfig group HandyNotes shows.
+- LibGoThere-1.0 is embedded from the `.pkgmeta` externals into `Libs\` (not committed; copy it
+  there to run the addon from the repository). The tests stand in for it.
 - Every name the game sees (saved variables, the scanning tooltip, the slash command, the plugin)
   comes from the folder name; renaming the addon is the folder, the .toc and these texts.
   `tests/names_spec.lua` loads it as "Tester" to prove it.

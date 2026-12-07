@@ -10,6 +10,9 @@ describe("the names", function()
         assert.is_function(SlashCmdList.TESTER)
         client:coords(1429)
         assert.equal(_G.TesterScanner, client.scanner)
+        local pin = { GetCenter = function() end }
+        client:handler().OnClick(pin, "RightButton", false, 1429, Coord(50, 50))
+        assert.equal("Tester", client.routes[1][1], "LibGoThere's owner")
     end)
 
     it("match the .toc's saved variables", function()
@@ -18,10 +21,14 @@ describe("the names", function()
 end)
 
 describe("the .toc", function()
-    it("loads on Classic Era and WoW: Forever, after HandyNotes and both libraries", function()
+    it("loads on Classic Era and WoW: Forever, after HandyNotes, both libraries and the route addons", function()
         assert.equal("11509, 16001", TOC_METADATA.Interface)
         assert.equal("HandyNotes, ProfessionDB, ItemDB", TOC_METADATA.Dependencies)
-        assert.equal("TomTom", TOC_METADATA.OptionalDeps)
+        assert.equal(
+            "ShortestPathForever, Polestar, MoveFast, WaypointUI, Carbonite, TomTom",
+            TOC_METADATA.OptionalDeps
+        )
+        assert.truthy(TOC_TEXT:find("\nLibs\\LibGoThere%-1%.0\\lib%.xml\r?\n"))
         assert.equal("https://github.com/Langmans/" .. ADDON_NAME, TOC_METADATA["X-Website"])
     end)
 end)

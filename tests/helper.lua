@@ -6,12 +6,16 @@ local sh = require("tests.sh")
 
 ADDON_NAME = "HandyNotes_LearnableRecipes"
 local toc = sh.read(ADDON_NAME .. ".toc")
+TOC_TEXT = toc
 
--- The load order: every file the .toc names.
+-- The load order: every file the .toc names, but the embedded libraries (Libs\, from the .pkgmeta
+-- externals), which tests/wow.lua stands in for.
 TOC_FILES = {}
 for line in toc:gmatch("[^\r\n]+") do
     line = line:match("^%s*(.-)%s*$")
-    if line ~= "" and not line:match("^#") then TOC_FILES[#TOC_FILES + 1] = line:gsub("\\", "/") end
+    if line ~= "" and not line:match("^#") and not line:match("^Libs\\") then
+        TOC_FILES[#TOC_FILES + 1] = line:gsub("\\", "/")
+    end
 end
 
 -- The "## Key: value" lines.

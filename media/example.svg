@@ -67,7 +67,7 @@
   <text class="now" x="472" y="116">Blood Sausage</text><text class="now skill" x="868" y="116">60</text>
   <text class="now" x="472" y="134">Westfall Stew</text><text class="now skill" x="868" y="134">75</text>
   <text class="now" x="472" y="152">Crocolisk Steak</text><text class="now skill" x="868" y="152">80</text>
-  <text class="hint" x="472" y="172">Right-click: TomTom waypoint</text>
+  <text class="hint" x="472" y="172">Right-click: route there</text>
 
   <!-- The tooltip with "Recipes you need more skill for". -->
   <text class="col" x="460" y="216">With "Recipes you need more skill for"</text>
@@ -85,7 +85,7 @@
   <text class="later" x="472" y="434">Succulent Pork Ribs</text><text class="later skill" x="868" y="434">110</text>
   <text class="later" x="472" y="452">Crocolisk Gumbo</text><text class="later skill" x="868" y="452">120</text>
   <text class="later" x="472" y="470">Curiously Tasty Omelet</text><text class="later skill" x="868" y="470">130</text>
-  <text class="hint" x="472" y="490">Right-click: TomTom waypoint</text>
+  <text class="hint" x="472" y="490">Right-click: route there</text>
 
   <text class="note" x="20" y="532">Classic Era, data from ProfessionDB and ItemDB. An Alliance character with Cooking 80, Tailoring 110 and Enchanting 50,</text>
   <text class="note" x="20" y="548">who already knows Beer Basted Boar Ribs: that recipe is left out, and the vendors of professions it lacks get no pin.</text>

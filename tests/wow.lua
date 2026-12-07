@@ -1,5 +1,5 @@
 -- A simulated client for the addon: HandyNotes (its plugin registry and coordinates), the two data
--- libraries (LibProfessionDB-1.0, LibItemDB-1.0), AceEvent and AceConfigDialog, TomTom, the
+-- libraries (LibProfessionDB-1.0, LibItemDB-1.0), AceEvent and AceConfigDialog, LibGoThere, the
 -- character (name, faction, professions, spellbook, profession window) and the tooltips.
 -- NewClient() resets the globals and loads the .toc's files; client:login() fires the events of a
 -- login.
@@ -15,7 +15,6 @@
 ---@field tooltipKnown table<number, true>? recipe items whose tooltip says "Already known"
 ---@field uncached table<number, true>? recipe items the client has no data for yet
 ---@field saved table? the saved variables from an earlier session
----@field tomtom boolean? TomTom installed
 ---@field noTooltipInfo boolean? WoW: Forever without C_TooltipInfo
 ---@field notReady boolean? LibProfessionDB has no data
 
@@ -122,7 +121,7 @@ end
 function NewClient(options)
     options = options or {}
     local name = options.name or ADDON_NAME
-    local client = { options = options, sent = {}, events = {}, waypoints = {}, requested = {} }
+    local client = { options = options, sent = {}, events = {}, routes = {}, requested = {} }
     local professions = options.professions or { [TAILORING] = 50 }
     client.professions = professions
     local spellbook = options.spellbook or {}
@@ -151,6 +150,14 @@ function NewClient(options)
     local libs = {
         ["LibProfessionDB-1.0"] = professionDB,
         ["LibItemDB-1.0"] = itemDB,
+        -- Embedded from Libs\ in the game (its own repository has its tests); here it only notes
+        -- where it was asked to send the player.
+        ["LibGoThere-1.0"] = {
+            Navigate = function(_, owner, mapID, x, y, label)
+                client.routes[#client.routes + 1] = { owner, mapID, x, y, label }
+                return "tomtom"
+            end,
+        },
         ["AceAddon-3.0"] = {
             GetAddon = function(_, addon)
                 assert(addon == "HandyNotes", "no addon " .. addon)
@@ -370,16 +377,6 @@ function NewClient(options)
             return 500, 400
         end,
     }
-
-    if options.tomtom then
-        _G.TomTom = {
-            AddWaypoint = function(_, mapID, x, y, opts)
-                client.waypoints[#client.waypoints + 1] = { mapID, x, y, opts.title }
-            end,
-        }
-    else
-        _G.TomTom = nil
-    end
 
     _G.SlashCmdList = {}
     _G.wipe = function(t)
