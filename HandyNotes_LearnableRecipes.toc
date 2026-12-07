@@ -1,0 +1,19 @@
+## Interface: 11509, 16001
+## Title: HandyNotes: Learnable Recipes
+## Notes: Recipe vendors on the world map and minimap, for the recipes your character can learn now and does not know yet.
+## Category: Map
+## Author: Langmans
+## Version: @project-version@
+## Dependencies: HandyNotes, ProfessionDB, ItemDB
+## OptionalDeps: TomTom
+## SavedVariables: HandyNotes_LearnableRecipesDB
+## IconTexture: Interface\Icons\INV_Scroll_03
+## X-License: MIT
+## X-Website: https://github.com/Langmans/HandyNotes_LearnableRecipes
+
+Locales\enUS.lua
+Core.lua
+Recipes.lua
+Characters.lua
+Pins.lua
+Options.lua

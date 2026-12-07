@@ -1,0 +1,107 @@
+---@meta
+-- Editor-only types: the saved variables, the vendors Recipes.lua builds, and the parts of
+-- HandyNotes, the two data libraries and TomTom the addon calls. Not in the .toc.
+
+---The addon's namespace, the `...` every file gets; each file adds its part.
+---@class Addon
+---@field NAME string the folder name
+---@field SLASH_ALIAS string
+---@field L table<string, string> the texts (Locales\)
+---@field db AddonSettings
+---@field me AddonCharacter this character's saved entry
+---@field recipes table<number, AddonRecipe> by recipe spell ID
+---@field maps table<number, table<number, AddonVendor>> uiMapID -> HandyNotes coordinate -> vendor
+---@field skills table<number, true> the skill lines of the recipes
+---@field RegisterEvent fun(self: Addon, event: string, method?: string) AceEvent-3.0
+---@field SendMessage fun(self: Addon, message: string, ...: any) AceEvent-3.0
+---@field TRADE_SKILL_LIST_UPDATE fun(self: Addon)
+---@field TRADE_SKILL_UPDATE fun(self: Addon)
+
+---The settings, the saved variables (`<NAME>DB`). Every setting falls back to Core.lua's DEFAULTS.
+---@class AddonSettings
+---@field alts boolean other characters' recipes too
+---@field upcoming boolean recipes that need more skill too
+---@field minimap boolean pins on the minimap
+---@field scale number the pins' scale, times HandyNotes' own
+---@field alpha number the pins' alpha, times HandyNotes' own
+---@field characters table<string, AddonCharacter> by "Name-Realm", or the name alone on WoW: Forever; made by LoadSettings
+
+---One of the player's characters, as saved.
+---@class AddonCharacter
+---@field name string
+---@field realm? string
+---@field class? string class file, such as "MAGE"
+---@field faction? string "Alliance" or "Horde"
+---@field professions table<number, AddonProfession> by skill line
+---@field known table<number, boolean> recipe spell ID -> learned, as far as anything answered
+
+---@class AddonProfession
+---@field rank number
+
+---A recipe a vendor sells.
+---@class AddonRecipe
+---@field name string
+---@field skill number the profession's skill line
+---@field learnedAt number the skill it is learned at, 0 when the data gives none
+---@field item number the recipe item that teaches it
+
+---A vendor on the maps; the same table at each of its places.
+---@class AddonVendor
+---@field name string
+---@field side? string "Alliance" or "Horde" when it sells to that faction only
+---@field recipes number[] recipe spell IDs, by profession, skill and name
+
+---The parts of HandyNotes the addon calls.
+---@class AddonHandyNotes
+---@field RegisterPluginDB fun(self: AddonHandyNotes, name: string, handler: table, options: table)
+---@field getCoord fun(self: AddonHandyNotes, x: number, y: number): number
+---@field getXY fun(self: AddonHandyNotes, coord: number): number, number
+
+---The parts of LibProfessionDB-1.0 (addon "ProfessionDB") the addon reads.
+---@class AddonProfessionDB
+---@field IsReady fun(self: AddonProfessionDB): boolean
+---@field Iterate fun(self: AddonProfessionDB): (fun(): number, number, AddonProfessionRecipe)
+---@field GetName fun(self: AddonProfessionDB, profId: number, spellID: number): string?
+---@field GetRecipeItem fun(self: AddonProfessionDB, spellID: number): number?, boolean
+---@field IsHiddenRecipe fun(self: AddonProfessionDB, spellID: number): boolean
+---@field GetRecipeSources fun(self: AddonProfessionDB, spellID: number): AddonRecipeSources?
+
+---A recipe in LibProfessionDB.
+---@class AddonProfessionRecipe
+---@field name? string
+---@field requiredSkill? number
+
+---Where LibProfessionDB says a recipe comes from, by kind; only `vendor` is read.
+---@class AddonRecipeSources
+---@field vendor? AddonRecipeSource[]
+
+---@class AddonRecipeSource
+---@field id number the NPC ID
+---@field name? string English
+
+---The part of LibItemDB-1.0 (addon "ItemDB") the addon reads.
+---@class AddonItemDB
+---@field GetNpcPlaces fun(self: AddonItemDB, npcID: number): AddonNpcPlaces?
+
+---Where LibItemDB says a creature stands.
+---@class AddonNpcPlaces
+---@field name? string
+---@field side? string "A", "H", "AH" or ""
+---@field places AddonNpcPlace[]
+
+---One zone (a map with points in percent) or a dungeon (instance).
+---@class AddonNpcPlace
+---@field uiMapID? number
+---@field points? {x: number, y: number}[]
+---@field instance? string
+
+---The part of TomTom the addon calls.
+---@class AddonTomTom
+---@field AddWaypoint fun(self: AddonTomTom, uiMapID: number, x: number, y: number, options: table)
+
+---@type AddonTomTom?
+TomTom = nil
+
+---WoW: Forever's name constants; the language server's stubs lack them.
+---@class Constants
+---@field CharacterNameSeparatorConsts {CHARACTERNAME_SURNAME_SEPARATOR: string}?

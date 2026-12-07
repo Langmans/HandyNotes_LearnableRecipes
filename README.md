@@ -1,0 +1,61 @@
+# HandyNotes: Learnable Recipes
+
+A [HandyNotes](https://www.curseforge.com/wow/addons/handynotes) plugin for Classic Era and
+WoW: Forever. It puts a pin on the world map and the minimap at every vendor that sells a recipe
+your character **can learn now** and **does not know yet**, so the map shows where to go next,
+not every recipe vendor in the world.
+
+- Hover a pin: the vendor, and the recipes to learn there with the skill each needs. Green: you
+  can learn it now.
+- Right-click a pin with [TomTom](https://www.curseforge.com/wow/addons/tomtom) installed: a
+  waypoint to the vendor.
+- Vendors that do not sell to your faction get no pin.
+
+## Requirements
+
+- HandyNotes
+- ProfessionDB (LibProfessionDB-1.0): the recipes, their recipe items and who sells them
+- ItemDB (LibItemDB-1.0): where those vendors stand
+
+## Options
+
+In HandyNotes' settings under Plugins → Learnable Recipes, or `/lrecipes`:
+
+| Option | Default | |
+|---|---|---|
+| Your other characters too | off | also the recipes your other characters can learn, at vendors of their faction; their names follow the recipe in the tooltip |
+| Recipes you need more skill for | off | also recipes of your professions you cannot learn yet, greyed |
+| Show on the minimap | on | |
+| Icon scale, icon alpha | 1 | times HandyNotes' own |
+
+Your other characters are known once you have logged in on each of them with the addon enabled.
+
+## How it knows what you know
+
+No single source is complete, so four answer, and the first that says "known" wins:
+
+1. The spellbook at login.
+2. Your profession window, when you open it (WoW: Forever says known or not for every recipe of
+   the profession; Classic Era lists the known ones).
+3. Learning a recipe while playing.
+4. The recipe item's own tooltip: "Already known". Read once per item and session, only for
+   recipes the map is about to show.
+
+## Technical
+
+- `Recipes.lua` reads every vendor-sold recipe with a recipe item from LibProfessionDB once at
+  load (leaving out recipes it marks as never in the game) and places their vendors with
+  LibItemDB, per map, keyed by HandyNotes' coordinate. A vendor LibItemDB places on no map (only in
+  a dungeon, or a creature this client lacks) gets no pin.
+- `Characters.lua` keeps each character's professions and known recipes in the saved variables
+  (`characters`, keyed "Name-Realm", or the full name alone on WoW: Forever, which has no realms).
+- `Pins.lua` is the HandyNotes handler; `Options.lua` the AceConfig group HandyNotes shows.
+- Every name the game sees (saved variables, the scanning tooltip, the slash command, the plugin)
+  comes from the folder name; renaming the addon is the folder, the .toc and these texts.
+  `tests/names_spec.lua` loads it as "Tester" to prove it.
+
+### Development
+
+`.lua\bin\lua.exe tests\check.lua` runs StyLua, WoW Lua LS (100% type coverage), the busted specs
+on a simulated client (`tests/wow.lua`) and the 100% line coverage check. `tests\setup-lua.ps1`
+sets the tools up.

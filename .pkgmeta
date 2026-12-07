@@ -1,0 +1,15 @@
+package-as: HandyNotes_LearnableRecipes
+
+# Nothing embedded: HandyNotes, ProfessionDB and ItemDB are required addons, and HandyNotes brings
+# the Ace3 libraries its plugin options use.
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - annotations
+  - coverage
+  - tests
+  - handynotes_learnablerecipes-dev-1.rockspec
+  - stylua.toml
