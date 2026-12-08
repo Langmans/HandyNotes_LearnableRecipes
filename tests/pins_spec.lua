@@ -3,6 +3,7 @@
 
 local BOTH, BOTH_2, SAME_SPOT = Coord(50, 50), Coord(52.5, 60), Coord(50, 50.01)
 local HINT = "Right-click: route there"
+local OPEN_HINT = "Left-click: open in ProfessionsForever"
 
 describe("the pins", function()
     it("register with HandyNotes under the addon's folder name", function()
@@ -331,6 +332,34 @@ describe("the tooltip", function()
         assert.same({}, client.routes)
         handler.OnClick(pin, "RightButton", false, 1429, BOTH_2)
         assert.same({ { ADDON_NAME, 1429, 0.525, 0.6, "Both Vendor" } }, client.routes)
+    end)
+
+    it("with ProfessionsForever, says a left click opens the first recipe to learn there, and does", function()
+        local client = NewClient({ professionsForever = true }):login()
+        local texts, pin = client:hover(1429, BOTH)
+        assert.same(
+            { "Both Vendor", "Pattern: Simple Bag | ", "Pattern: Red Linen Shirt | 40", OPEN_HINT, HINT },
+            texts
+        )
+        local handler = client:handler()
+        handler.OnClick(pin, "LeftButton", true, 1429, BOTH)
+        assert.same({}, client.opened)
+        handler.OnClick(pin, "LeftButton", false, 1429, BOTH)
+        assert.same({ { 3009, TAILORING } }, client.opened, "Simple Bag, the first on the pin")
+        assert.same({}, client.routes)
+    end)
+
+    it("with ProfessionsForever, opens nothing at a vendor only an alt can learn from", function()
+        local alt = { name = "Alt", realm = "Realm", faction = "Horde", professions = { [COOKING] = { rank = 100 } } }
+        alt.known = {}
+        local client =
+            NewClient({ professionsForever = true, saved = { characters = { ["Alt-Realm"] = alt } } }):login()
+        client:setOption("alts", true)
+        local texts, pin = client:hover(1454, Coord(60, 70))
+        assert.equal(HINT, texts[#texts])
+        assert.not_equal(OPEN_HINT, texts[#texts - 1])
+        client:handler().OnClick(pin, "LeftButton", false, 1454, Coord(60, 70))
+        assert.same({}, client.opened)
     end)
 
     it("stays empty for a coordinate the addon has no vendor at", function()

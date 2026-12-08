@@ -137,6 +137,27 @@ local function NextPin(nodes, coord)
     return nil
 end
 
+---ProfessionsForever's window when that addon is loaded (WoW: Forever), else nil.
+---@return AddonProfessionsForeverUI?
+local function ProfessionsForeverUI()
+    local ui = ProfessionsForever and ProfessionsForever.UI
+    if ui and ui.OpenRecipe then return ui end
+    return nil
+end
+
+---The first recipe at a vendor this character's own pin line is for (now, later or known, as the
+---options have it); nil when only another character can learn there.
+---@param vendor AddonVendor
+---@return number? spellID
+---@return AddonRecipe? recipe
+local function FirstOwn(vendor)
+    for _, spellID in ipairs(vendor.recipes) do
+        local recipe = Addon.recipes[spellID]
+        if Mine(spellID, recipe, vendor.side) then return spellID, recipe end
+    end
+    return nil
+end
+
 local handler = {}
 
 ---@param uiMapID number
@@ -217,6 +238,7 @@ function handler.OnEnter(pin, uiMapID, coord)
             if faction and needed then AddReputation(faction, needed, mine ~= nil and not Reputed(recipe)) end
         end
     end
+    if ProfessionsForeverUI() and FirstOwn(vendor) then GameTooltip:AddLine(L.OPEN_HINT, 0.5, 0.5, 0.5) end
     GameTooltip:AddLine(L.ROUTE_HINT, 0.5, 0.5, 0.5)
     GameTooltip:Show()
 end
@@ -226,15 +248,24 @@ function handler:OnLeave()
 end
 
 ---A right click sends the player to the vendor, through the route or waypoint addon they have
----(LibGoThere-1.0 picks it; at the least the game's own waypoint or a map pin link).
+---(LibGoThere-1.0 picks it; at the least the game's own waypoint or a map pin link). A left click,
+---with ProfessionsForever loaded, opens the vendor's first recipe of this character in its window.
 ---@param _ Frame the pin
 ---@param button string
 ---@param down boolean
 ---@param uiMapID number
 ---@param coord number
 function handler.OnClick(_, button, down, uiMapID, coord)
-    if button ~= "RightButton" or down then return end
+    if down then return end
     local vendor = Addon.maps[uiMapID][coord]
+    if button == "LeftButton" then
+        local ui = ProfessionsForeverUI()
+        if not ui then return end
+        local spellID, recipe = FirstOwn(vendor)
+        if spellID and recipe then ui:OpenRecipe(spellID, recipe.skill) end
+        return
+    end
+    if button ~= "RightButton" then return end
     local handyNotes = LibStub("AceAddon-3.0"):GetAddon("HandyNotes") --[[@as AddonHandyNotes]]
     local x, y = handyNotes:getXY(coord)
     local goThere = LibStub("LibGoThere-1.0") --[[@as AddonGoThere]]

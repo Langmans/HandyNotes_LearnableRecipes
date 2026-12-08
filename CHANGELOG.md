@@ -13,3 +13,5 @@
   alt's line), red when you need more skill.
 - A recipe that needs reputation shows the faction and standing under it, red while yours is too
   low, and counts as one for later until it is met (ItemDB's GetRequiredReputation).
+- With ProfessionsForever loaded, a left click on a pin opens its window on the vendor's first
+  recipe for your character, and the tooltip says so.

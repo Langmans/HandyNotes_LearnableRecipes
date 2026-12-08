@@ -106,6 +106,17 @@
 ---@class AddonGoThere
 ---@field Navigate fun(self: AddonGoThere, owner: string, uiMapID: number, x: number, y: number, label: string?): string?, string?
 
+---The part of ProfessionsForever (WoW: Forever) the addon calls, through its global.
+---@class AddonProfessionsForever
+---@field UI? AddonProfessionsForeverUI
+
+---ProfessionsForever's window.
+---@class AddonProfessionsForeverUI
+---@field OpenRecipe? fun(self: AddonProfessionsForeverUI, recipeID: number, skillLine: number) selects the recipe, opening its profession first
+
+---@type AddonProfessionsForever?
+ProfessionsForever = nil
+
 ---WoW: Forever's name constants; the language server's stubs lack them.
 ---@class Constants
 ---@field CharacterNameSeparatorConsts {CHARACTERNAME_SURNAME_SEPARATOR: string}?

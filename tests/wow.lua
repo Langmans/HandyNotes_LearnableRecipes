@@ -19,6 +19,7 @@
 ---@field notReady boolean? LibProfessionDB has no data
 ---@field noReputation boolean? LibItemDB without GetRequiredReputation
 ---@field standings table<number, number>? faction -> standing (1-8); default Neutral (4)
+---@field professionsForever boolean? ProfessionsForever loaded: its global, noting which recipes it opened
 
 local ALREADY_KNOWN = "Already known"
 
@@ -160,7 +161,7 @@ end
 function NewClient(options)
     options = options or {}
     local name = options.name or ADDON_NAME
-    local client = { options = options, sent = {}, events = {}, routes = {}, requested = {} }
+    local client = { options = options, sent = {}, events = {}, routes = {}, requested = {}, opened = {} }
     local professions = options.professions or { [TAILORING] = 50 }
     client.professions = professions
     local spellbook = options.spellbook or {}
@@ -230,6 +231,17 @@ function NewClient(options)
             return libs[lib]
         end,
     })
+
+    -- ProfessionsForever's global; its own window is not simulated, only what it was asked to open.
+    _G.ProfessionsForever = options.professionsForever
+            and {
+                UI = {
+                    OpenRecipe = function(_, recipeID, skillLine)
+                        client.opened[#client.opened + 1] = { recipeID, skillLine }
+                    end,
+                },
+            }
+        or nil
 
     -- The character.
     _G.GetRealmName = function()

@@ -17,5 +17,6 @@ Addon.L = {
     MINIMAP = "Show on the minimap",
     SCALE = "Icon scale",
     ALPHA = "Icon alpha",
+    OPEN_HINT = "Left-click: open in ProfessionsForever",
     ROUTE_HINT = "Right-click: route there",
 }
