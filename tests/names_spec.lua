@@ -21,11 +21,11 @@ describe("the names", function()
 end)
 
 describe("the .toc", function()
-    it("loads on Classic Era and WoW: Forever, after HandyNotes, both libraries and the route addons", function()
+    it("loads on Classic Era and WoW: Forever, after the addons it uses", function()
         assert.equal("11509, 16001", TOC_METADATA.Interface)
         assert.equal("HandyNotes, ProfessionDB, ItemDB", TOC_METADATA.Dependencies)
         assert.equal(
-            "ShortestPathForever, Polestar, MoveFast, WaypointUI, Carbonite, TomTom",
+            "ShortestPathForever, Polestar, MoveFast, WaypointUI, Carbonite, TomTom, _DebugLog",
             TOC_METADATA.OptionalDeps
         )
         assert.truthy(TOC_TEXT:find("\nLibs\\LibGoThere%-1%.0\\lib%.xml\r?\n"))

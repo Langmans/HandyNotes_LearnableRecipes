@@ -69,6 +69,10 @@ local function SkillLineNamed(name)
     return nil
 end
 
+-- The rank per profession as the log has it last.
+---@type table<number, number>
+local logged = {}
+
 ---Reads this character's professions: on WoW: Forever from GetProfessions; on Classic Era, whose
 ---GetProfessions answers nothing, from the skill lines by name.
 function Addon.ReadProfessions()
@@ -91,6 +95,12 @@ function Addon.ReadProfessions()
         end
     end
     Addon.me.professions = professions
+    for skill, profession in pairs(professions) do
+        if logged[skill] ~= profession.rank then
+            logged[skill] = profession.rank
+            Addon.Log("character", ("profession %d at %d"):format(skill, profession.rank))
+        end
+    end
 end
 
 ---Marks every recipe the spellbook says this character knows.

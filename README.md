@@ -74,6 +74,8 @@ the nearest vendor of each, from the same ProfessionDB and ItemDB data.
 - `Characters.lua` keeps each character's professions and known recipes in the saved variables
   (`characters`, keyed "Name-Realm", or the full name alone on WoW: Forever, which has no realms).
 - `Pins.lua` is the HandyNotes handler; `Options.lua` the AceConfig group HandyNotes shows.
+- `Debug.lua`, with _DebugLog installed, logs what was loaded, what was read about the character and
+  the routes asked for, in a tab of its own under `/dl`.
 - LibGoThere-1.0 is embedded from the `.pkgmeta` externals into `Libs\` (not committed; copy it
   there to run the addon from the repository). The tests stand in for it.
 - Every name the game sees (saved variables, the scanning tooltip, the slash command, the plugin)

@@ -74,12 +74,16 @@ end
 function Addon.LoadRecipes()
     ---@type AddonProfessionDB
     local professionDB = LibStub("LibProfessionDB-1.0")
-    if not professionDB:IsReady() then return end
+    if not professionDB:IsReady() then
+        Addon.Log("data", "no recipes", "ProfessionDB has no data")
+        return
+    end
     ---@type AddonItemDB
     local itemDB = LibStub("LibItemDB-1.0")
     local handyNotes = LibStub("AceAddon-3.0"):GetAddon("HandyNotes") --[[@as AddonHandyNotes]]
     ---@type table<number, AddonVendor|false> by NPC ID
     local vendors = {}
+    local recipeCount, vendorCount = 0, 0
     ---@type fun(): number, number, AddonProfessionRecipe
     local nextRecipe = professionDB:Iterate()
     for skill, spellID, entry in nextRecipe do
@@ -102,6 +106,7 @@ function Addon.LoadRecipes()
                 standing = standing,
             }
             Addon.skills[skill] = true
+            recipeCount = recipeCount + 1
             for _, seller in ipairs(sellers) do
                 local vendor = vendors[seller.id]
                 if vendor == nil then
@@ -113,6 +118,10 @@ function Addon.LoadRecipes()
         end
     end
     for _, vendor in pairs(vendors) do
-        if vendor then table.sort(vendor.recipes, ByOrder) end
+        if vendor then
+            vendorCount = vendorCount + 1
+            table.sort(vendor.recipes, ByOrder)
+        end
     end
+    Addon.Log("data", ("%d recipes, %d vendors on a map"):format(recipeCount, vendorCount))
 end

@@ -93,9 +93,17 @@ function Addon:SKILL_LINES_CHANGED()
     Addon.Refresh()
 end
 
+-- Whether the profession window could be read, as the log has it last.
+local windowRead ---@type boolean?
+
 -- The profession window opened or its list filled.
 function Addon:TRADE_SKILL_SHOW()
-    if Addon.ScanTradeSkill() then Addon.Refresh() end
+    local read = Addon.ScanTradeSkill()
+    if read ~= windowRead then
+        windowRead = read
+        Addon.Log("character", "profession window " .. (read and "read" or "not read"))
+    end
+    if read then Addon.Refresh() end
 end
 Addon.TRADE_SKILL_LIST_UPDATE = Addon.TRADE_SKILL_SHOW
 Addon.TRADE_SKILL_UPDATE = Addon.TRADE_SKILL_SHOW
@@ -104,6 +112,7 @@ Addon.TRADE_SKILL_UPDATE = Addon.TRADE_SKILL_SHOW
 ---@param spellID number
 function Addon:NEW_RECIPE_LEARNED(_, spellID)
     Addon.me.known[spellID] = true
+    Addon.Log("character", "learned recipe " .. spellID)
     Addon.Refresh()
 end
 

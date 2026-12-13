@@ -269,6 +269,7 @@ function handler.OnClick(_, button, down, uiMapID, coord)
     local handyNotes = LibStub("AceAddon-3.0"):GetAddon("HandyNotes") --[[@as AddonHandyNotes]]
     local x, y = handyNotes:getXY(coord)
     local goThere = LibStub("LibGoThere-1.0") --[[@as AddonGoThere]]
+    Addon.Log("route", "to " .. vendor.name)
     goThere:Navigate(addonName, uiMapID, x, y, vendor.name)
 end
 

@@ -8,6 +8,7 @@
 ---@field standings table<number, number> per faction a recipe needs, this character's standing (Recipes.lua)
 ---@field SLASH_ALIAS string
 ---@field L table<string, string> the texts (Locales\)
+---@field Log fun(category: string, text: string, problem: string?)
 ---@field db AddonSettings
 ---@field me AddonCharacter this character's saved entry
 ---@field recipes table<number, AddonRecipe> by recipe spell ID
@@ -116,6 +117,13 @@
 
 ---@type AddonProfessionsForever?
 ProfessionsForever = nil
+
+---_DebugLog's global (a window of log tabs); nil when it is not loaded.
+---@class DebugLogApi
+---@field DebugLog fun(tab: string, format: string, ...: string) adds a line to the tab, made on first use
+
+---@type DebugLogApi?
+DLAPI = nil
 
 ---WoW: Forever's name constants; the language server's stubs lack them.
 ---@class Constants
