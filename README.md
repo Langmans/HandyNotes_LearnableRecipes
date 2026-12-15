@@ -13,6 +13,10 @@ WoW: Forever. It puts a pin on the world map and the minimap at every vendor tha
 your character **can learn now** and **does not know yet**, so the map shows where to go next,
 not every recipe vendor in the world.
 
+> [!NOTE]
+> **Inspiration:** my ReagentRecipeVendorTooltips, which puts recipe vendors in tooltips. I wanted
+> them on the map too, but only the recipes I can learn right now.
+
 ![Recipe vendor pins in Stormwind City and the tooltip of one, with and without the option for recipes that need more skill](media/example.svg)
 
 - Hover a pin: the vendor, and the recipes to learn there with the skill each needs. Green: you
