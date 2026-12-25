@@ -10,6 +10,7 @@
 ## IconTexture: Interface\Icons\INV_Scroll_03
 ## X-License: MIT
 ## X-Website: https://github.com/Langmans/HandyNotes_LearnableRecipes
+## X-Recommended-Addons: ReagentRecipeVendorTooltips
 
 Libs\LibGoThere-1.0\lib.xml
 Locales\enUS.lua
