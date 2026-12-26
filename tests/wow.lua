@@ -187,6 +187,7 @@ function NewClient(options)
     client.HandyNotes = handyNotes
 
     client.dialog = {}
+    local routeChoices = {}
     local libs = {
         ["LibProfessionDB-1.0"] = professionDB,
         ["LibItemDB-1.0"] = itemDB,
@@ -196,6 +197,19 @@ function NewClient(options)
             Navigate = function(_, owner, mapID, x, y, label)
                 client.routes[#client.routes + 1] = { owner, mapID, x, y, label }
                 return "tomtom"
+            end,
+            -- client.routeChoice(owner): the route addon chosen there.
+            Prefer = function(_, owner, Get)
+                routeChoices[owner] = Get
+            end,
+            Option = function(_, owner, Set)
+                return {
+                    type = "select",
+                    get = routeChoices[owner],
+                    set = function(_, id)
+                        Set(id)
+                    end,
+                }
             end,
         },
         ["AceAddon-3.0"] = {
@@ -539,6 +553,9 @@ function NewClient(options)
     end
 
     ---The plugin's options: the value an option shows, and setting one as a click would.
+    function client.routeChoice(owner)
+        return routeChoices[owner]()
+    end
     function client:option(key)
         local group = handyNotes.options[name]
         return group.get({ key })

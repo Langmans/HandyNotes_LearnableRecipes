@@ -49,6 +49,7 @@ In HandyNotes' settings under Plugins → Learnable Recipes, or `/lrecipes`:
 | Recipes you already know | off | also the recipes you know, dark grey with "(known)", so their vendors keep a pin |
 | Show on the minimap | on | |
 | Icon scale, icon alpha | 1 | times HandyNotes' own |
+| Route addon | the best one you have | which addon a right-click goes through; the ones you do not have are greyed out. If you remove the one you chose, the best of the others takes over until it is back |
 
 Your other characters are known once you have logged in on each of them with the addon enabled.
 

@@ -7,7 +7,7 @@ package-as: HandyNotes_LearnableRecipes
 externals:
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git
-    tag: 4
+    tag: 5
 
 manual-changelog:
   filename: CHANGELOG.md

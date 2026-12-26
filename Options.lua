@@ -20,6 +20,20 @@ local function Set(info, value)
     Addon.Refresh()
 end
 
+---Which addon shows the way to a vendor: LibGoThere's own select, with its texts.
+---@return AddonGoThereOption
+local function RouteOption()
+    local goThere = LibStub("LibGoThere-1.0") --[[@as AddonGoThere]]
+    goThere:Prefer(addonName, function()
+        return Addon.db.route --[[@as string]]
+    end)
+    local option = goThere:Option(addonName, function(id)
+        Addon.db.route = id
+    end)
+    option.order, option.width = 7, "double"
+    return option
+end
+
 ---@return table
 function Addon.Options()
     return {
@@ -36,6 +50,7 @@ function Addon.Options()
             minimap = { type = "toggle", name = L.MINIMAP, width = "full", order = 4 },
             scale = { type = "range", name = L.SCALE, min = 0.25, max = 3, step = 0.05, order = 5 },
             alpha = { type = "range", name = L.ALPHA, min = 0, max = 1, step = 0.05, order = 6 },
+            route = RouteOption(),
         },
     }
 end

@@ -19,8 +19,9 @@ end
 
 LibStub("AceEvent-3.0"):Embed(Addon)
 
----@type table<string, boolean|number>
-local DEFAULTS = { alts = false, upcoming = false, known = false, minimap = true, scale = 1, alpha = 1 }
+-- route: which addon shows the way to a vendor, a provider's id of LibGoThere.
+---@type table<string, boolean|number|string>
+local DEFAULTS = { alts = false, upcoming = false, known = false, minimap = true, scale = 1, alpha = 1, route = "auto" }
 
 ---The saved variables, created on first use; every setting falls back to DEFAULTS.
 function Addon.LoadSettings()

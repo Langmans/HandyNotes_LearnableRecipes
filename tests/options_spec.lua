@@ -31,6 +31,16 @@ describe("the options", function()
         assert.is_true(again:option("upcoming"))
     end)
 
+    it("let the player choose which route addon shows the way", function()
+        local client = NewClient():login()
+        local route = client.HandyNotes.options[ADDON_NAME].args.route
+        assert.equal("auto", client.routeChoice(ADDON_NAME))
+        route.set({}, "tomtom")
+        assert.equal("tomtom", client.routeChoice(ADDON_NAME))
+        client:fire("PLAYER_LOGOUT")
+        assert.equal("tomtom", _G[ADDON_NAME .. "DB"].route)
+    end)
+
     it("open from the slash command at the addon's page in HandyNotes", function()
         local client = NewClient():login()
         SlashCmdList[ADDON_NAME:upper()]("")

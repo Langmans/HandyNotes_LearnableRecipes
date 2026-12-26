@@ -27,6 +27,7 @@
 ---@field minimap boolean pins on the minimap
 ---@field scale number the pins' scale, times HandyNotes' own
 ---@field alpha number the pins' alpha, times HandyNotes' own
+---@field route string the provider of LibGoThere the player chose, auto for the best
 ---@field characters table<string, AddonCharacter> by "Name-Realm", or the name alone on WoW: Forever; made by LoadSettings
 
 ---One of the player's characters, as saved.
@@ -106,6 +107,13 @@
 ---The part of LibGoThere-1.0 (embedded, Libs\) the addon calls.
 ---@class AddonGoThere
 ---@field Navigate fun(self: AddonGoThere, owner: string, uiMapID: number, x: number, y: number, label: string?): string?, string?
+---@field Prefer fun(self: AddonGoThere, owner: string, Get: fun(): string?)
+---@field Option fun(self: AddonGoThere, owner: string, Set: fun(id: string)): AddonGoThereOption
+
+---LibGoThere's AceConfig select for the choice of route addon.
+---@class AddonGoThereOption
+---@field order number?
+---@field width string?
 
 ---The part of ProfessionsForever (WoW: Forever) the addon calls, through its global.
 ---@class AddonProfessionsForever
