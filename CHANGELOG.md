@@ -7,8 +7,8 @@
 - Options: your other characters' recipes too, recipes that need more skill, recipes you already
   know, minimap, scale and alpha.
 - A right click on a pin routes to the vendor through the route or waypoint addon you have
-  (LibGoThere-1.0: Shortest Path Forever, Polestar, Move Fast, Waypoint UI, Carbonite, TomTom),
-  else the game's own waypoint.
+  (LibGoThere-1.0: Shortest Path Forever, PathLab, Polestar, Move Fast, Waypoint UI, Carbonite,
+  TomTom), else the game's own waypoint.
 - The tooltip colours each recipe's skill by its skill-up chance at your skill (an alt's for an
   alt's line), red when you need more skill.
 - A recipe that needs reputation shows the faction and standing under it, red while yours is too

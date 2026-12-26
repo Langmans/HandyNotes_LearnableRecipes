@@ -5,7 +5,7 @@
 ## Author: Langmans
 ## Version: @project-version@
 ## Dependencies: HandyNotes, ProfessionDB, ItemDB
-## OptionalDeps: ShortestPathForever, Polestar, MoveFast, WaypointUI, Carbonite, TomTom, _DebugLog
+## OptionalDeps: ShortestPathForever, Pathlab, Polestar, MoveFast, WaypointUI, Carbonite, TomTom, _DebugLog
 ## SavedVariables: HandyNotes_LearnableRecipesDB
 ## IconTexture: Interface\Icons\INV_Scroll_03
 ## X-License: MIT

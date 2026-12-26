@@ -25,7 +25,7 @@ describe("the .toc", function()
         assert.equal("11509, 16001", TOC_METADATA.Interface)
         assert.equal("HandyNotes, ProfessionDB, ItemDB", TOC_METADATA.Dependencies)
         assert.equal(
-            "ShortestPathForever, Polestar, MoveFast, WaypointUI, Carbonite, TomTom, _DebugLog",
+            "ShortestPathForever, Pathlab, Polestar, MoveFast, WaypointUI, Carbonite, TomTom, _DebugLog",
             TOC_METADATA.OptionalDeps
         )
         assert.truthy(TOC_TEXT:find("\nLibs\\LibGoThere%-1%.0\\lib%.xml\r?\n"))

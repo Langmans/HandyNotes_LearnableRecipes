@@ -3,11 +3,11 @@ package-as: HandyNotes_LearnableRecipes
 # HandyNotes, ProfessionDB and ItemDB are required addons; HandyNotes brings LibStub and the Ace3
 # libraries the plugin options use. Embedded, fetched at package time and never committed:
 # LibGoThere-1.0, which sends the player to a vendor through the route or waypoint addon they have
-# (github.com/Langmans/LibGoThere-1.0), pinned to a commit.
+# (github.com/Langmans/LibGoThere-1.0), pinned to a release tag.
 externals:
   Libs/LibGoThere-1.0:
     url: https://github.com/Langmans/LibGoThere-1.0.git
-    commit: 063cbf3403822ad65b02641b34fab0ce2ea3920d
+    tag: 4
 
 manual-changelog:
   filename: CHANGELOG.md
