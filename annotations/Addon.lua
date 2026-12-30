@@ -92,6 +92,29 @@
 ---@field GetNpcPlaces fun(self: AddonItemDB, npcID: number): AddonNpcPlaces?
 ---@field GetRequiredReputation? fun(self: AddonItemDB, itemID: number): number?, number? faction and standing (MINOR 47)
 
+---The parts of LibForeverProfessions-1.0 the addon reads.
+---@class AddonForeverProfessions
+---@field GetProfessions fun(self: AddonForeverProfessions): AddonForeverProfession[]
+---@field GetRecipeSources fun(self: AddonForeverProfessions, recipe: AddonForeverRecipe): AddonForeverSource[]
+---@field GetSkillColors fun(self: AddonForeverProfessions, recipe: AddonForeverRecipe): number, number?, number?, number? orange, yellow, green, grey
+---@field GetNPC fun(self: AddonForeverProfessions, npcID: number): string?, number?, number?, number? name, uiMapID, x and y (0 to 1)
+
+---@class AddonForeverProfession
+---@field id number the skill line
+---@field recipes AddonForeverRecipe[]
+
+---@class AddonForeverRecipe
+---@field spell number
+---@field name string English
+---@field skill number the skill it is learned at
+---@field recipeItem? number the item that teaches it
+
+---Where a recipe is learned; only the vendors are read.
+---@class AddonForeverSource
+---@field kind string
+---@field npc? number
+---@field name? string English
+
 ---Where LibItemDB says a creature stands.
 ---@class AddonNpcPlaces
 ---@field name? string

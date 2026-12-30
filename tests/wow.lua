@@ -18,6 +18,8 @@
 ---@field noTooltipInfo boolean? WoW: Forever without C_TooltipInfo
 ---@field notReady boolean? LibProfessionDB has no data
 ---@field noReputation boolean? LibItemDB without GetRequiredReputation
+---@field foreverDB boolean? LibForeverProfessions-1.0 installed
+---@field interface number? the client's interface number; default 16001, WoW: Forever
 ---@field standings table<number, number>? faction -> standing (1-8); default Neutral (4)
 ---@field professionsForever boolean? ProfessionsForever loaded: its global, noting which recipes it opened
 
@@ -146,6 +148,51 @@ local function Libraries(notReady, noReputation)
     return professionDB, itemDB
 end
 
+---LibForeverProfessions-1.0, its functions answering as the real library's do. 3001 is sold by vendor
+---100, which LibItemDB knows too, and by 200, which only this library places; 3007 by 103, which
+---LibItemDB has no place for; 3020 is a recipe only it has; 3021 has no recipe item, 3005 was never
+---in the game, 3022 is sold by 201, which has no place, 3023 drops.
+---@return table
+local function ForeverProfessions()
+    local npcs = { [103] = { "Found Vendor", 1424, 0.5, 0.6 }, [200] = { "Forever Vendor", 1424, 0.25, 0.75 } }
+    local function vendor(id)
+        return { kind = "vendor", npc = id, name = npcs[id] and npcs[id][1] or "Lost Vendor" }
+    end
+    local sources = {
+        [3001] = { { kind = "trainer", trainers = {} }, vendor(100), vendor(200) },
+        [3005] = { vendor(200) },
+        [3007] = { vendor(103) },
+        [3020] = { vendor(200) },
+        [3021] = { vendor(200) },
+        [3022] = { vendor(201) },
+        [3023] = { { kind = "drop", npc = 300, name = "Bandit" } },
+    }
+    local recipes = {
+        { spell = 3001, name = "Red Linen Shirt", skill = 40, recipeItem = 2001 },
+        { spell = 3005, name = "Hidden Robe", skill = 10, recipeItem = 2005 },
+        { spell = 3007, name = "Placed Shirt", skill = 30, recipeItem = 2007 },
+        { spell = 3020, name = "Forever Robe", skill = 45, yellow = 60, grey = 90, recipeItem = 2020 },
+        { spell = 3021, name = "Taught Robe", skill = 1 },
+        { spell = 3022, name = "Lost Robe", skill = 1, recipeItem = 2022 },
+        { spell = 3023, name = "Dropped Robe", skill = 1, recipeItem = 2023 },
+    }
+    local lib = {}
+    function lib:GetProfessions()
+        return { { id = TAILORING, name = "Tailoring", recipes = recipes } }
+    end
+    function lib:GetRecipeSources(recipe)
+        return sources[recipe.spell]
+    end
+    function lib:GetSkillColors(recipe)
+        local green = recipe.yellow and recipe.grey and math.floor((recipe.yellow + recipe.grey) / 2) or nil
+        return recipe.skill, recipe.yellow, green, recipe.grey
+    end
+    function lib:GetNPC(id)
+        if npcs[id] then return unpack(npcs[id]) end
+    end
+    return lib
+end
+
 ---A frame: its scripts and events.
 ---@return table
 local function Frame()
@@ -161,6 +208,9 @@ end
 function NewClient(options)
     options = options or {}
     local name = options.name or ADDON_NAME
+    _G.GetBuildInfo = function()
+        return "", "1", "", options.interface or 16001
+    end
     local client = { options = options, sent = {}, events = {}, routes = {}, requested = {}, opened = {} }
     local professions = options.professions or { [TAILORING] = 50 }
     client.professions = professions
@@ -191,6 +241,7 @@ function NewClient(options)
     local libs = {
         ["LibProfessionDB-1.0"] = professionDB,
         ["LibItemDB-1.0"] = itemDB,
+        ["LibForeverProfessions-1.0"] = options.foreverDB and ForeverProfessions() or nil,
         -- Embedded from Libs\ in the game (its own repository has its tests); here it only notes
         -- where it was asked to send the player.
         ["LibGoThere-1.0"] = {

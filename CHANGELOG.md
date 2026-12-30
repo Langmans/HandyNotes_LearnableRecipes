@@ -4,6 +4,7 @@
 
 - Pins on the world map and minimap at vendors selling a recipe your character can learn now and
   does not know yet, from ProfessionDB and ItemDB; Classic Era and WoW: Forever.
+- With LibForeverProfessions installed (optional, WoW: Forever): more vendors and recipes.
 - Options: your other characters' recipes too, recipes that need more skill, recipes you already
   know, minimap, scale and alpha, and which route addon shows you the way.
 - A right click on a pin routes to the vendor through the route or waypoint addon you have

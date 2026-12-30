@@ -37,6 +37,10 @@ not every recipe vendor in the world.
 - HandyNotes
 - ProfessionDB (LibProfessionDB-1.0): the recipes, their recipe items and who sells them
 - ItemDB (LibItemDB-1.0): where those vendors stand
+- Optional, on WoW: Forever:
+  [LibForeverProfessions](https://www.curseforge.com/wow/addons/libforeverprofessions), for more
+  vendors and recipes. It does not say which faction a vendor belongs to: one that ItemDB does not
+  know either gets a pin for both.
 
 ## Options
 
@@ -74,8 +78,9 @@ the nearest vendor of each, from the same ProfessionDB and ItemDB data.
 
 - `Recipes.lua` reads every vendor-sold recipe with a recipe item from LibProfessionDB once at
   load (leaving out recipes it marks as never in the game) and places their vendors with
-  LibItemDB, per map, keyed by HandyNotes' coordinate. A vendor LibItemDB places on no map (only in
-  a dungeon, or a creature this client lacks) gets no pin.
+  LibItemDB, per map, keyed by HandyNotes' coordinate. On WoW: Forever, LibForeverProfessions adds
+  its vendors and recipes, and a place for a vendor LibItemDB has none for. A vendor on no map (only
+  in a dungeon, or a creature this client lacks) gets no pin.
 - `Characters.lua` keeps each character's professions and known recipes in the saved variables
   (`characters`, keyed "Name-Realm", or the full name alone on WoW: Forever, which has no realms).
 - `Pins.lua` is the HandyNotes handler; `Options.lua` the AceConfig group HandyNotes shows.

@@ -9,6 +9,10 @@ externals:
     url: https://github.com/Langmans/LibGoThere-1.0.git
     tag: 5
 
+# Not embedded: as an addon of its own it brings its new data the day it is released.
+optional-dependencies:
+  - libforeverprofessions
+
 manual-changelog:
   filename: CHANGELOG.md
   markup-type: markdown
