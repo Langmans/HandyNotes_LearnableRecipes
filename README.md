@@ -14,7 +14,7 @@ your character **can learn now** and **does not know yet**, so the map shows whe
 not every recipe vendor in the world.
 
 > [!NOTE]
-> **Inspiration:** my ReagentRecipeVendorTooltips, which puts recipe vendors in tooltips. I wanted
+> **Inspiration:** my RecipeHound, which puts recipe vendors in tooltips. I wanted
 > them on the map too, but only the recipes I can learn right now.
 
 ![Recipe vendor pins in Stormwind City and the tooltip of one, with and without the option for recipes that need more skill](media/example.svg)
@@ -66,7 +66,7 @@ No single source is complete, so four answer, and the first that says "known" wi
 
 ## See also
 
-[Reagent Recipe Vendor Tooltips](https://github.com/Langmans/ReagentRecipeVendorTooltips) works
+[RecipeHound](https://github.com/Langmans/RecipeHound) works
 the other way round: from a reagent in your bags. Its tooltip names the recipes that use it and
 the nearest vendor of each, from the same ProfessionDB and ItemDB data.
 
